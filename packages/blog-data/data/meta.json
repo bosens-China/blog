@@ -193,7 +193,7 @@
           "Monorepo"
         ]
       },
-      "series": null
+      "series": "低代码实践与思考"
     },
     "3830022197": {
       "seo": {
@@ -271,7 +271,7 @@
           "求职"
         ]
       },
-      "series": null
+      "series": "求职与职业选择"
     },
     "3452133697": {
       "seo": {
@@ -362,7 +362,7 @@
           "Module Federation"
         ]
       },
-      "series": null
+      "series": "低代码实践与思考"
     },
     "3258812845": {
       "seo": {
@@ -517,7 +517,7 @@
           "中文排版规范"
         ]
       },
-      "series": null
+      "series": "工具插件开发"
     },
     "2363425759": {
       "seo": {
@@ -660,7 +660,7 @@
           "webpack"
         ]
       },
-      "series": null
+      "series": "求职与职业选择"
     },
     "1955954444": {
       "seo": {
@@ -928,7 +928,7 @@
           "JSX"
         ]
       },
-      "series": null
+      "series": "Vue Composition 实践"
     },
     "1041025871": {
       "seo": {
@@ -941,7 +941,7 @@
           "NaN"
         ]
       },
-      "series": null
+      "series": "JS 相等性判断"
     },
     "1029841361": {
       "seo": {
@@ -967,7 +967,7 @@
           "localStorage"
         ]
       },
-      "series": null
+      "series": "Vue Composition 实践"
     },
     "931481508": {
       "seo": {
@@ -1045,7 +1045,7 @@
           "compiler.hooks.done"
         ]
       },
-      "series": null
+      "series": "工具插件开发"
     },
     "906504178": {
       "seo": {
@@ -1058,7 +1058,7 @@
           "薪资福利"
         ]
       },
-      "series": null
+      "series": "求职与职业选择"
     },
     "770754319": {
       "seo": {
@@ -1174,7 +1174,7 @@
           "资源加载错误"
         ]
       },
-      "series": null
+      "series": "图片加载与优化"
     },
     "547208786": {
       "seo": {
@@ -1212,7 +1212,7 @@
           "节流防抖"
         ]
       },
-      "series": null
+      "series": "图片加载与优化"
     },
     "539716296": {
       "seo": {
@@ -1225,7 +1225,7 @@
           "CommonJS"
         ]
       },
-      "series": null
+      "series": "工具插件开发"
     },
     "522570348": {
       "seo": {
@@ -1432,7 +1432,7 @@
           "toString"
         ]
       },
-      "series": null
+      "series": "JS 相等性判断"
     },
     "479656673": {
       "seo": {
@@ -1637,7 +1637,63 @@
         4280887676,
         3245355869
       ]
+    },
+    {
+      "id": "js-equality",
+      "name": "JS 相等性判断",
+      "description": "梳理 JavaScript 中 `==` 的隐式类型转换规则：数值、字符串、布尔值之间如何互相转换，undefined 与 null 的关系，以及对象默认调用 valueOf 和 toString 的流程。再转向 `===` 的引用比较，实现一个递归判断内容是否相同的 equal 函数，覆盖数组、Set、Map、Date 与正则，并处理 NaN、+0 与 -0。",
+      "article_ids": [
+        1041025871,
+        479666633
+      ]
+    },
+    {
+      "id": "vue-composition",
+      "name": "Vue Composition 实践",
+      "description": "围绕 Vue 3 Composition API 的组件写法与逻辑复用展开：从 Vue 2 混入和 props 扩展的局限出发，用 useRequest、useTable 演示逻辑抽离，再讲到基于 watchEffect 的依赖收集封装页面标题、窗口尺寸、网络状态、DOM 变化等自定义 Hook。",
+      "article_ids": [
+        1085659613,
+        975496779
+      ]
+    },
+    {
+      "id": "job-hunting",
+      "name": "求职与职业选择",
+      "description": "围绕求职过程展开的三篇文章：简历的写法与常见误区、前端面试涉及的技术问题与结果记录，以及从渠道、薪资结构到社保缴纳的公司筛选与谈薪要点。",
+      "article_ids": [
+        3452140486,
+        1998957787,
+        906504178
+      ]
+    },
+    {
+      "id": "low-code",
+      "name": "低代码实践与思考",
+      "description": "围绕低代码平台的架构取舍展开：远程组件在开发期的 HMR 注入与生产期的 Monorepo 构建，画布的统一协议与插件机制，以及用对话框和 Agent 拆解需求、生成组件后拖拽布局的接入方式，并涉及上下文超限与动态组件性能等落地问题。",
+      "article_ids": [
+        3878736717,
+        3262533188
+      ]
+    },
+    {
+      "id": "tool-plugin-development",
+      "name": "工具插件开发",
+      "description": "围绕工具插件开发的三次实践：用 TypeScript 编写 Webpack 插件实现远程清理与上传，基于 lint-md 写 Prettier 插件处理 Markdown 中英文空格，再通过 define 与客户端生命周期为 VuePress 实现复制代码插件。",
+      "article_ids": [
+        911281718,
+        2390467909,
+        539716296
+      ]
+    },
+    {
+      "id": "image-loading",
+      "name": "图片加载与优化",
+      "description": "图片加载的两个常见问题：加载失败时各浏览器兜底图标不一致，以及滚动监听式懒加载的事件开销。前者用 error 事件在捕获阶段全局监听，并以 data-retry 限制重试次数；后者改用 IntersectionObserver 监听交叉状态，在图片进入视口时替换 src 并停止监听。",
+      "article_ids": [
+        548738832,
+        542405907
+      ]
     }
   ],
-  "generated_at": "2026-11-13 01:38:07.438692"
+  "generated_at": "2026-11-16 01:17:14.040603"
 }
