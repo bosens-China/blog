@@ -699,7 +699,7 @@
           "toSpliced"
         ]
       },
-      "series": null
+      "series": "ECMAScript 语言设计"
     },
     "1745358720": {
       "seo": {
@@ -830,7 +830,7 @@
         "description": "",
         "keywords": []
       },
-      "series": null
+      "series": "JavaScript 函数式编程"
     },
     "1085665053": {
       "seo": {
@@ -954,7 +954,7 @@
           "回调函数"
         ]
       },
-      "series": null
+      "series": "JavaScript 函数式编程"
     },
     "975496779": {
       "seo": {
@@ -1109,7 +1109,7 @@
           "Object.assign"
         ]
       },
-      "series": null
+      "series": "模拟实现 JS 核心方法"
     },
     "588233327": {
       "seo": {
@@ -1316,7 +1316,7 @@
           "addListener"
         ]
       },
-      "series": null
+      "series": "浏览器 API 探索"
     },
     "498112062": {
       "seo": {
@@ -1328,7 +1328,7 @@
           "polyfill"
         ]
       },
-      "series": null
+      "series": "浏览器 API 探索"
     },
     "489595663": {
       "seo": {
@@ -1354,7 +1354,7 @@
           "类型判断"
         ]
       },
-      "series": null
+      "series": "模拟实现 JS 核心方法"
     },
     "482752452": {
       "seo": {
@@ -1497,7 +1497,7 @@
           "全局对象"
         ]
       },
-      "series": null
+      "series": "ECMAScript 语言设计"
     }
   },
   "columns": [
@@ -1557,7 +1557,9 @@
         503803775,
         503856924,
         503866389,
-        1085663742
+        1085663742,
+        647201487,
+        485122259
       ]
     },
     {
@@ -1693,7 +1695,34 @@
         548738832,
         542405907
       ]
+    },
+    {
+      "id": "js-functional-programming",
+      "name": "JavaScript 函数式编程",
+      "description": "围绕 JavaScript 函数式编程展开，讨论函数组合的思路，以及函数记忆从定义到通用实现的推进：同步版本用闭包缓存结果并支持自定义 key，异步版本分别处理 Node 回调与 Promise，并用队列避免重复请求。",
+      "article_ids": [
+        1085665660,
+        1029841361
+      ]
+    },
+    {
+      "id": "browser-api",
+      "name": "浏览器 API 探索",
+      "description": "围绕浏览器原生 API 的探索，介绍用 window.matchMedia 在 JavaScript 中做媒体查询的 MediaQueryList 用法，以及监听元素尺寸变化的 ResizeObserver，包括其回调参数与实例方法，并说明两者的实验性状态与 polyfill 需求。",
+      "article_ids": [
+        499359943,
+        498112062
+      ]
+    },
+    {
+      "id": "ecmascript-design",
+      "name": "ECMAScript 语言设计",
+      "description": "围绕 ECMAScript 的语言设计，回顾 ES6 之前用立即执行函数与 try/catch 模拟块级作用域的具体写法，以及 Babel 将 let 编译成循环函数的方式。也对比 ES2023 新增的 toReversed、toSorted、toSpliced、with 四个数组非破坏性方法与原方法在返回值上的差异。",
+      "article_ids": [
+        473943664,
+        1849714138
+      ]
     }
   ],
-  "generated_at": "2026-11-16 01:17:14.040603"
+  "generated_at": "2026-11-23 01:29:35.565883"
 }
