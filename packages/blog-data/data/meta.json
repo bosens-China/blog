@@ -491,7 +491,7 @@
           "MonacoEnvironment"
         ]
       },
-      "series": null
+      "series": "浏览器 API 探索"
     },
     "2429302495": {
       "seo": {
@@ -1711,7 +1711,8 @@
       "description": "围绕浏览器原生 API 的探索，介绍用 window.matchMedia 在 JavaScript 中做媒体查询的 MediaQueryList 用法，以及监听元素尺寸变化的 ResizeObserver，包括其回调参数与实例方法，并说明两者的实验性状态与 polyfill 需求。",
       "article_ids": [
         499359943,
-        498112062
+        498112062,
+        2509836816
       ]
     },
     {
@@ -1724,5 +1725,5 @@
       ]
     }
   ],
-  "generated_at": "2026-11-23 01:29:35.565883"
+  "generated_at": "2026-12-01 00:17:19.661806"
 }

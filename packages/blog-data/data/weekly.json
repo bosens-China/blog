@@ -1,8 +1,342 @@
 {
-  "generated_at": "2026-11-23T01:29:52.561453+00:00",
+  "generated_at": "2026-12-01T00:17:27.649866+00:00",
   "feed_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml",
-  "last_build_date": "2026-11-23T09:25:24+08:00",
+  "last_build_date": "2026-12-01T00:14:22+00:00",
   "items": [
+    {
+      "id": "2026-11-30",
+      "slug": "2026-11-30",
+      "title": "GitHub 一周热点 · 第 24 期",
+      "source_title": "第 24 期 · 2026-11-30",
+      "description": "本期收录 15 个项目",
+      "pub_date": "2026-11-30",
+      "rss_pub_date": "2026-12-01T00:14:22+00:00",
+      "source_url": "https://github.com/bosens-China/Weekly-trend/blob/master/reports/2026_11_30/README.md",
+      "raw_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_11_30/README.md",
+      "report_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_11_30/report.json",
+      "source": "GitHub Trending（本周；11 月 30 日 14:59 北京时间快照，经官方周榜复核）",
+      "issue": 24,
+      "date": "2026-11-30",
+      "report_generated_at": "2026-12-01T00:14:22Z",
+      "project_count": 15,
+      "category_count": 6,
+      "categories": [
+        {
+          "name": "开发代理与代码审查",
+          "items": [
+            {
+              "repo": "backnotprop/plannotator",
+              "url": "https://github.com/backnotprop/plannotator",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,370 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/annotate_e12b33df.webp",
+              "source_image": "https://raw.githubusercontent.com/backnotprop/plannotator/main/.github/assets/annotate.webp",
+              "summary": "让开发者在本地浏览器批注 Agent 写出的计划、规格和代码变更，再把反馈交回 Agent。可审查 Markdown、HTML 和 PR 差异。",
+              "tags": [
+                "AI 编程",
+                "批注",
+                "代码审查"
+              ]
+            },
+            {
+              "repo": "n8n-io/nod",
+              "url": "https://github.com/n8n-io/nod",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "2,065 stars this week",
+              "homepage": "https://nod.n8n.io",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/hero_80cf313c.webp",
+              "source_image": "https://raw.githubusercontent.com/n8n-io/nod/main/docs/src/assets/readme/hero.webp",
+              "summary": "n8n 推出的开源桌面 Agent。它可以在独立工作环境中处理网页上的多步任务，例如整理会议信息或准备取消订阅，并在关键操作前请求确认。",
+              "tags": [
+                "个人 Agent",
+                "桌面应用",
+                "浏览器操作"
+              ]
+            },
+            {
+              "repo": "alibaba/open-code-review",
+              "url": "https://github.com/alibaba/open-code-review",
+              "description": "",
+              "language": "Go",
+              "total_stars": "",
+              "period_stars": "1,958 stars this week",
+              "homepage": "https://open-codereview.ai",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/highlights-en_2b9b978e.png",
+              "source_image": "https://raw.githubusercontent.com/alibaba/open-code-review/main/imgs/highlights-en.png",
+              "summary": "结合确定性规则与大模型的代码审查工具。它针对代码变更运行多语言检查，并给出对应到具体代码行的审查意见，可接入现有 CI。",
+              "tags": [
+                "代码审查",
+                "静态分析",
+                "CI"
+              ]
+            },
+            {
+              "repo": "ChromeDevTools/chrome-devtools-mcp",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,061 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "将 Chrome DevTools 能力提供给编程 Agent，让它检查网页控制台和网络请求、截图、操作页面，以及采集性能数据。",
+              "tags": [
+                "MCP",
+                "Chrome",
+                "浏览器调试"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "设计与开发技能",
+          "items": [
+            {
+              "repo": "google-labs-code/stitch-skills",
+              "url": "https://github.com/google-labs-code/stitch-skills",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "2,387 stars this week",
+              "homepage": "https://stitch.withgoogle.com",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Google Stitch 的技能和插件集合，给编程 Agent 提供界面设计、设计系统整理和前端构建工作流。部分工作流通过 Stitch MCP 调用设计能力。",
+              "tags": [
+                "Agent Skills",
+                "界面设计",
+                "Stitch"
+              ]
+            },
+            {
+              "repo": "GoogleChrome/modern-web-guidance-src",
+              "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,662 stars this week",
+              "homepage": "https://github.com/GoogleChrome/modern-web-guidance",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Modern Web Guidance 的源码仓库，用来编写和评估给编程 Agent 使用的 Web 开发指南，覆盖现代平台能力、最佳实践和浏览器兼容性；实际安装使用的是另一个发布仓库。",
+              "tags": [
+                "Web 标准",
+                "Agent Skills",
+                "兼容性"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "信息检索与内容工具",
+          "items": [
+            {
+              "repo": "mvanhorn/last30days-skill",
+              "url": "https://github.com/mvanhorn/last30days-skill",
+              "description": "",
+              "language": "Python",
+              "total_stars": "",
+              "period_stars": "4,898 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "用于研究近期话题的 Agent 技能。从 Reddit、X、YouTube 等来源查找最近的讨论，汇总成附来源的研究摘要；可用来源随配置变化。",
+              "tags": [
+                "Agent Skills",
+                "信息检索",
+                "话题研究"
+              ]
+            },
+            {
+              "repo": "obsidianmd/obsidian-skills",
+              "url": "https://github.com/obsidianmd/obsidian-skills",
+              "description": "",
+              "language": "Shell",
+              "total_stars": "",
+              "period_stars": "1,465 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Obsidian 官方提供的 Agent 技能，说明如何读写 Obsidian Markdown、Bases 和 JSON Canvas 等格式，方便 Agent 处理笔记、数据视图和画布。",
+              "tags": [
+                "Agent Skills",
+                "Obsidian",
+                "知识管理"
+              ]
+            },
+            {
+              "repo": "kajisho5/ffmpeg-skill",
+              "url": "https://github.com/kajisho5/ffmpeg-skill",
+              "description": "",
+              "language": "Python",
+              "total_stars": "",
+              "period_stars": "3,016 stars this week",
+              "homepage": "https://kajisho5.github.io/ffmpeg-skill/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/og_dba8565f.png",
+              "source_image": "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/main/brand/og.png",
+              "summary": "面向编程 Agent 的本地视频编辑工具集，把 FFmpeg 操作封装为技能和 MCP 工具，覆盖剪辑、字幕、画面重构、响度处理与平台导出。",
+              "tags": [
+                "FFmpeg",
+                "MCP",
+                "视频编辑"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "投资研究与个人财务",
+          "items": [
+            {
+              "repo": "tradermonty/claude-trading-skills",
+              "url": "https://github.com/tradermonty/claude-trading-skills",
+              "description": "",
+              "language": "Python",
+              "total_stars": "",
+              "period_stars": "1,220 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/navigator-recommendation_1ecdb0a2.svg",
+              "source_image": "https://raw.githubusercontent.com/tradermonty/claude-trading-skills/main/docs/assets/previews/navigator-recommendation.svg",
+              "summary": "面向个人投资者的 Claude 技能集，提供市场筛选、经济日历、行情分析、交易计划与复盘等工作流。部分技能需要外部数据服务。",
+              "tags": [
+                "Agent Skills",
+                "市场研究",
+                "交易复盘"
+              ]
+            },
+            {
+              "repo": "we-promise/sure",
+              "url": "https://github.com/we-promise/sure",
+              "description": "",
+              "language": "Ruby",
+              "total_stars": "",
+              "period_stars": "1,190 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/dashboard-light_71d13e60.webp",
+              "source_image": "https://raw.githubusercontent.com/we-promise/sure/main/docs/screenshots/dashboard-light.webp",
+              "summary": "可自托管的个人理财应用，集中查看账户、交易流水、支出和净资产，并提供用于查询财务数据的 AI 助手。",
+              "tags": [
+                "个人理财",
+                "账单",
+                "自托管"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "前端与办公组件",
+          "items": [
+            {
+              "repo": "ag-ui-protocol/ag-ui",
+              "url": "https://github.com/ag-ui-protocol/ag-ui",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,035 stars this week",
+              "homepage": "https://docs.ag-ui.com",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/overview_cf85c93a.svg",
+              "source_image": "https://raw.githubusercontent.com/ag-ui-protocol/ag-ui/main/.github/readme/overview.svg",
+              "summary": "连接 AI Agent 和用户界面的开放事件协议。前端可以接收流式消息、工具执行事件和状态变化，并把用户输入与确认传回 Agent。",
+              "tags": [
+                "AI Agent",
+                "事件协议",
+                "前端"
+              ]
+            },
+            {
+              "repo": "meta/astryx",
+              "url": "https://github.com/meta/astryx",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,803 stars this week",
+              "homepage": "https://astryx.atmeta.com",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Meta 开源的可定制设计系统。它提供组件、设计变量和主题能力，配套文档与 Storybook，方便团队复用同一套界面规范。",
+              "tags": [
+                "设计系统",
+                "React",
+                "组件库"
+              ]
+            },
+            {
+              "repo": "dream-num/univer",
+              "url": "https://github.com/dream-num/univer",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "",
+              "period_stars": "1,068 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/hero-banner_84f25ce9.png",
+              "source_image": "https://raw.githubusercontent.com/dream-num/univer/dev/docs/img/readme/hero-banner.png",
+              "summary": "用于把电子表格和文档嵌入产品的办公 SDK，支持编辑、公式计算，并可通过插件扩展协作和文件处理能力。",
+              "tags": [
+                "办公组件",
+                "电子表格",
+                "文档"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "设备个性化",
+          "items": [
+            {
+              "repo": "pookjw/HermesEnabler",
+              "url": "https://github.com/pookjw/HermesEnabler",
+              "description": "",
+              "language": "Objective-C",
+              "total_stars": "",
+              "period_stars": "251 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/image_42aeb3e6.webp",
+              "source_image": "https://raw.githubusercontent.com/pookjw/HermesEnabler/main/image.png",
+              "summary": "为部分 watchOS 版本提供 Hermès 表盘的第三方项目。README 列出适用版本；它不是 Apple 官方表盘功能。",
+              "tags": [
+                "Apple Watch",
+                "表盘",
+                "个性化"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "https://cdn.xiaowo.live/annotate_e12b33df.webp",
+        "https://cdn.xiaowo.live/hero_80cf313c.webp",
+        "https://cdn.xiaowo.live/highlights-en_2b9b978e.png",
+        "https://cdn.xiaowo.live/og_dba8565f.png",
+        "https://cdn.xiaowo.live/navigator-recommendation_1ecdb0a2.svg",
+        "https://cdn.xiaowo.live/dashboard-light_71d13e60.webp",
+        "https://cdn.xiaowo.live/overview_cf85c93a.svg",
+        "https://cdn.xiaowo.live/hero-banner_84f25ce9.png",
+        "https://cdn.xiaowo.live/image_42aeb3e6.webp"
+      ],
+      "body": "# GitHub 一周热点 · 第 24 期\n\n## 开发代理与代码审查\n\n### [backnotprop/plannotator](https://github.com/backnotprop/plannotator)\n\n- 🔥 本周 star 1,370 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/annotate_e12b33df.webp)\n\n让开发者在本地浏览器批注 Agent 写出的计划、规格和代码变更，再把反馈交回 Agent。可审查 Markdown、HTML 和 PR 差异。\n\n`#AI 编程` `#批注` `#代码审查`\n\n### [n8n-io/nod](https://github.com/n8n-io/nod)\n\n- 🔥 本周 star 2,065 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://nod.n8n.io\n\n![](https://cdn.xiaowo.live/hero_80cf313c.webp)\n\nn8n 推出的开源桌面 Agent。它可以在独立工作环境中处理网页上的多步任务，例如整理会议信息或准备取消订阅，并在关键操作前请求确认。\n\n`#个人 Agent` `#桌面应用` `#浏览器操作`\n\n### [alibaba/open-code-review](https://github.com/alibaba/open-code-review)\n\n- 🔥 本周 star 1,958 stars this week\n- 💻 Go\n- 🔗 官网： https://open-codereview.ai\n\n![](https://cdn.xiaowo.live/highlights-en_2b9b978e.png)\n\n结合确定性规则与大模型的代码审查工具。它针对代码变更运行多语言检查，并给出对应到具体代码行的审查意见，可接入现有 CI。\n\n`#代码审查` `#静态分析` `#CI`\n\n### [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)\n\n- 🔥 本周 star 1,061 stars this week\n- 💻 TypeScript\n\n将 Chrome DevTools 能力提供给编程 Agent，让它检查网页控制台和网络请求、截图、操作页面，以及采集性能数据。\n\n`#MCP` `#Chrome` `#浏览器调试`\n\n## 设计与开发技能\n\n### [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)\n\n- 🔥 本周 star 2,387 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://stitch.withgoogle.com\n\nGoogle Stitch 的技能和插件集合，给编程 Agent 提供界面设计、设计系统整理和前端构建工作流。部分工作流通过 Stitch MCP 调用设计能力。\n\n`#Agent Skills` `#界面设计` `#Stitch`\n\n### [GoogleChrome/modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src)\n\n- 🔥 本周 star 1,662 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://github.com/GoogleChrome/modern-web-guidance\n\nModern Web Guidance 的源码仓库，用来编写和评估给编程 Agent 使用的 Web 开发指南，覆盖现代平台能力、最佳实践和浏览器兼容性；实际安装使用的是另一个发布仓库。\n\n`#Web 标准` `#Agent Skills` `#兼容性`\n\n## 信息检索与内容工具\n\n### [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)\n\n- 🔥 本周 star 4,898 stars this week\n- 💻 Python\n\n用于研究近期话题的 Agent 技能。从 Reddit、X、YouTube 等来源查找最近的讨论，汇总成附来源的研究摘要；可用来源随配置变化。\n\n`#Agent Skills` `#信息检索` `#话题研究`\n\n### [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)\n\n- 🔥 本周 star 1,465 stars this week\n- 💻 Shell\n\nObsidian 官方提供的 Agent 技能，说明如何读写 Obsidian Markdown、Bases 和 JSON Canvas 等格式，方便 Agent 处理笔记、数据视图和画布。\n\n`#Agent Skills` `#Obsidian` `#知识管理`\n\n### [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)\n\n- 🔥 本周 star 3,016 stars this week\n- 💻 Python\n- 🔗 官网： https://kajisho5.github.io/ffmpeg-skill/\n\n![](https://cdn.xiaowo.live/og_dba8565f.png)\n\n面向编程 Agent 的本地视频编辑工具集，把 FFmpeg 操作封装为技能和 MCP 工具，覆盖剪辑、字幕、画面重构、响度处理与平台导出。\n\n`#FFmpeg` `#MCP` `#视频编辑`\n\n## 投资研究与个人财务\n\n### [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)\n\n- 🔥 本周 star 1,220 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/navigator-recommendation_1ecdb0a2.svg)\n\n面向个人投资者的 Claude 技能集，提供市场筛选、经济日历、行情分析、交易计划与复盘等工作流。部分技能需要外部数据服务。\n\n`#Agent Skills` `#市场研究` `#交易复盘`\n\n### [we-promise/sure](https://github.com/we-promise/sure)\n\n- 🔥 本周 star 1,190 stars this week\n- 💻 Ruby\n\n![](https://cdn.xiaowo.live/dashboard-light_71d13e60.webp)\n\n可自托管的个人理财应用，集中查看账户、交易流水、支出和净资产，并提供用于查询财务数据的 AI 助手。\n\n`#个人理财` `#账单` `#自托管`\n\n## 前端与办公组件\n\n### [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)\n\n- 🔥 本周 star 1,035 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://docs.ag-ui.com\n\n![](https://cdn.xiaowo.live/overview_cf85c93a.svg)\n\n连接 AI Agent 和用户界面的开放事件协议。前端可以接收流式消息、工具执行事件和状态变化，并把用户输入与确认传回 Agent。\n\n`#AI Agent` `#事件协议` `#前端`\n\n### [meta/astryx](https://github.com/meta/astryx)\n\n- 🔥 本周 star 1,803 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://astryx.atmeta.com\n\nMeta 开源的可定制设计系统。它提供组件、设计变量和主题能力，配套文档与 Storybook，方便团队复用同一套界面规范。\n\n`#设计系统` `#React` `#组件库`\n\n### [dream-num/univer](https://github.com/dream-num/univer)\n\n- 🔥 本周 star 1,068 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/hero-banner_84f25ce9.png)\n\n用于把电子表格和文档嵌入产品的办公 SDK，支持编辑、公式计算，并可通过插件扩展协作和文件处理能力。\n\n`#办公组件` `#电子表格` `#文档`\n\n## 设备个性化\n\n### [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler)\n\n- 🔥 本周 star 251 stars this week\n- 💻 Objective-C\n\n![](https://cdn.xiaowo.live/image_42aeb3e6.webp)\n\n为部分 watchOS 版本提供 Hermès 表盘的第三方项目。README 列出适用版本；它不是 Apple 官方表盘功能。\n\n`#Apple Watch` `#表盘` `#个性化`\n",
+      "word_count": 949,
+      "reading_time": 5
+    },
     {
       "id": "2026-11-23",
       "slug": "2026-11-23",

@@ -4612,5 +4612,16 @@
   },
   "column_desc_c12fdf5afab907c393da80b45de2fdae": {
     "description": "围绕 ECMAScript 的语言设计，回顾 ES6 之前用立即执行函数与 try/catch 模拟块级作用域的具体写法，以及 Babel 将 let 编译成循环函数的方式。也对比 ES2023 新增的 toReversed、toSorted、toSpliced、with 四个数组非破坏性方法与原方法在返回值上的差异。"
+  },
+  "columns_incremental_85259d915114042839e41a83a752ce0a": {
+    "existing_updates": [
+      {
+        "id": "browser-api",
+        "article_ids": [
+          2509836816
+        ]
+      }
+    ],
+    "new_columns": []
   }
 }
