@@ -1,8 +1,314 @@
 {
-  "generated_at": "2026-12-01T00:17:27.649866+00:00",
+  "generated_at": "2026-12-07T00:18:06.525633+00:00",
   "feed_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml",
-  "last_build_date": "2026-12-01T00:14:22+00:00",
+  "last_build_date": "2026-12-07T00:13:19+00:00",
   "items": [
+    {
+      "id": "2026-12-07",
+      "slug": "2026-12-07",
+      "title": "GitHub 一周热点 · 第 25 期",
+      "source_title": "第 25 期 · 2026-12-07",
+      "description": "本期收录 14 个项目",
+      "pub_date": "2026-12-07",
+      "rss_pub_date": "2026-12-07T00:13:19+00:00",
+      "source_url": "https://github.com/bosens-China/Weekly-trend/blob/master/reports/2026_12_07/README.md",
+      "raw_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_07/README.md",
+      "report_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_07/report.json",
+      "source": "GitHub Trending（本周；北京时间 12 月 7 日 08:13 复核）",
+      "issue": 25,
+      "date": "2026-12-07",
+      "report_generated_at": "2026-12-07T00:13:19.812Z",
+      "project_count": 14,
+      "category_count": 5,
+      "categories": [
+        {
+          "name": "数学与模型研究",
+          "items": [
+            {
+              "repo": "anthropics/formal-math",
+              "url": "https://github.com/anthropics/formal-math",
+              "description": "",
+              "language": "Lean",
+              "total_stars": "2,122",
+              "period_stars": "949 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Anthropic 公开的 Lean 4 形式化数学成果合集。每项工作是独立项目，固定对应的 Lean 和 Mathlib 版本，便于使用机器检查定理和证明。",
+              "tags": [
+                "形式化数学",
+                "Lean 4"
+              ]
+            },
+            {
+              "repo": "p-e-w/heretic",
+              "url": "https://github.com/p-e-w/heretic",
+              "description": "",
+              "language": "Python",
+              "total_stars": "46,025",
+              "period_stars": "2,057 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/a030f595-67ef-49a6-9d9a-779fdf752b58_4550e212.png",
+              "source_image": "https://github.com/user-attachments/assets/a030f595-67ef-49a6-9d9a-779fdf752b58",
+              "summary": "用于研究可本地运行的语言模型行为的项目，关注模型拒答倾向。仓库当前 README 已标明归档。",
+              "tags": [
+                "语言模型",
+                "模型行为"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "设计规范与生成式界面",
+          "items": [
+            {
+              "repo": "VoltAgent/awesome-design-md",
+              "url": "https://github.com/VoltAgent/awesome-design-md",
+              "description": "",
+              "language": "",
+              "total_stars": "135,767",
+              "period_stars": "5,939 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "整理许多公开网站与产品的设计规范示例，把配色、字体、间距和组件风格写成 DESIGN.md，让编程 Agent 按指定风格生成界面。",
+              "tags": [
+                "DESIGN.md",
+                "设计规范",
+                "前端"
+              ]
+            },
+            {
+              "repo": "thesysdev/openui",
+              "url": "https://github.com/thesysdev/openui",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "19,267",
+              "period_stars": "3,232 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/demo_51dfe849.gif",
+              "source_image": "https://raw.githubusercontent.com/thesysdev/openui/main/assets/demo.gif",
+              "summary": "用紧凑的结构化语言表达模型生成的界面，将流式输出渲染为应用允许的图表、表单等组件，提供 React、Vue、Svelte 和 Angular 运行时。",
+              "tags": [
+                "生成式 UI",
+                "流式渲染",
+                "前端"
+              ]
+            },
+            {
+              "repo": "cathrynlavery/diagram-design",
+              "url": "https://github.com/cathrynlavery/diagram-design",
+              "description": "",
+              "language": "HTML",
+              "total_stars": "79,901",
+              "period_stars": "4,658 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/hero-light_65f27c50.webp",
+              "source_image": "https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/hero/hero-light.webp",
+              "summary": "为编程 Agent 提供架构图和流程图等图示的设计技能，生成可独立打开的 HTML/SVG，适合把技术流程做成文档插图。",
+              "tags": [
+                "Agent Skills",
+                "架构图",
+                "SVG"
+              ]
+            },
+            {
+              "repo": "google-labs-code/stitch-skills",
+              "url": "https://github.com/google-labs-code/stitch-skills",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "16,962",
+              "period_stars": "2,853 stars this week",
+              "homepage": "https://stitch.withgoogle.com",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Google Stitch 的 Agent 技能集合，覆盖界面设计、设计系统管理和前端工作流，部分操作通过 Stitch MCP 完成。",
+              "tags": [
+                "Agent Skills",
+                "Stitch",
+                "界面设计"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Agent 技能与团队协作",
+          "items": [
+            {
+              "repo": "mvanhorn/last30days-skill",
+              "url": "https://github.com/mvanhorn/last30days-skill",
+              "description": "",
+              "language": "Python",
+              "total_stars": "81,447",
+              "period_stars": "4,233 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/last30days-ad_db9a1490.gif",
+              "source_image": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/media/pr-assets/last30days-ad.gif",
+              "summary": "面向 Agent 的近期信息检索技能。它从社区、视频站点和其他来源聚合近 30 天的讨论，并按来源和热度整理证据。",
+              "tags": [
+                "Agent Skills",
+                "近期信息",
+                "跨平台检索"
+              ]
+            },
+            {
+              "repo": "stablyai/orca",
+              "url": "https://github.com/stablyai/orca",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "160,150",
+              "period_stars": "15,240 stars this week",
+              "homepage": "https://orca.dev",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/readme-hero_df58a5cf.jpg",
+              "source_image": "https://raw.githubusercontent.com/stablyai/orca/main/docs/assets/readme-hero.jpg",
+              "summary": "用于在多个工作区并行运行编程 Agent 的桌面工具，支持让一个协调 Agent 分派工作，也可接入远程运行环境并从移动端查看进度。",
+              "tags": [
+                "编程 Agent",
+                "多任务协作",
+                "工作区"
+              ]
+            },
+            {
+              "repo": "obra/superpowers",
+              "url": "https://github.com/obra/superpowers",
+              "description": "",
+              "language": "Shell",
+              "total_stars": "333,894",
+              "period_stars": "5,642 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "把需求澄清、方案设计、分步实施和验证等软件工程做法整理为可组合的 Agent 技能。",
+              "tags": [
+                "Agent Skills",
+                "软件开发",
+                "工程流程"
+              ]
+            },
+            {
+              "repo": "yc-software/qm",
+              "url": "https://github.com/yc-software/qm",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "16,419",
+              "period_stars": "405 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "可部署到团队环境的 Agent 运行框架，支持在 Slack 或 Web 协作，区分个人与共享配置，并可运行计划任务。",
+              "tags": [
+                "团队 Agent",
+                "Slack",
+                "协同"
+              ]
+            },
+            {
+              "repo": "cursor/plugins",
+              "url": "https://github.com/cursor/plugins",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "22,108",
+              "period_stars": "1,798 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Cursor 的插件规范与公开插件示例仓库，展示如何打包技能、工具配置和外部服务集成。",
+              "tags": [
+                "Cursor",
+                "插件规范",
+                "集成示例"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "内容制作",
+          "items": [
+            {
+              "repo": "zhouxiaoka/autoclip",
+              "url": "https://github.com/zhouxiaoka/autoclip",
+              "description": "",
+              "language": "Python",
+              "total_stars": "22,638",
+              "period_stars": "4,162 stars this week",
+              "homepage": "https://autoclip.tv/en/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/style-cloner-bar_2a28916c.png",
+              "source_image": "https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/images/v1.6/style-cloner-bar.png",
+              "summary": "开源视频剪辑桌面工具，把长视频、访谈或直播回放拆成适合发布的短片，支持生成字幕、封面和发布文案。",
+              "tags": [
+                "视频剪辑",
+                "字幕",
+                "桌面应用"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "远程协作与基础软件",
+          "items": [
+            {
+              "repo": "kunkundi/crossdesk",
+              "url": "https://github.com/kunkundi/crossdesk",
+              "description": "",
+              "language": "C++",
+              "total_stars": "12,059",
+              "period_stars": "2,822 stars this week",
+              "homepage": "https://www.crossdesk.cn/",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "跨平台远程桌面工具，能从桌面、浏览器等客户端访问已授权设备，提供多设备预览，并支持自托管。",
+              "tags": [
+                "远程桌面",
+                "自托管",
+                "跨平台"
+              ]
+            },
+            {
+              "repo": "bitcoin/bitcoin",
+              "url": "https://github.com/bitcoin/bitcoin",
+              "description": "",
+              "language": "C++",
+              "total_stars": "91,684",
+              "period_stars": "724 stars this week",
+              "homepage": "https://bitcoincore.org",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Bitcoin Core 的开发与集成仓库，维护比特币全节点和钱包相关实现，包含代码、自动化测试及发布前验证流程。",
+              "tags": [
+                "比特币",
+                "节点软件",
+                "C++"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "https://cdn.xiaowo.live/a030f595-67ef-49a6-9d9a-779fdf752b58_4550e212.png",
+        "https://cdn.xiaowo.live/demo_51dfe849.gif",
+        "https://cdn.xiaowo.live/hero-light_65f27c50.webp",
+        "https://cdn.xiaowo.live/last30days-ad_db9a1490.gif",
+        "https://cdn.xiaowo.live/readme-hero_df58a5cf.jpg",
+        "https://cdn.xiaowo.live/style-cloner-bar_2a28916c.png"
+      ],
+      "body": "# GitHub 一周热点 · 第 25 期\n\n## 数学与模型研究\n\n### [anthropics/formal-math](https://github.com/anthropics/formal-math)\n\n- ⭐ 总 star 2,122\n- 🔥 本周 star 949 stars this week\n- 💻 Lean\n\nAnthropic 公开的 Lean 4 形式化数学成果合集。每项工作是独立项目，固定对应的 Lean 和 Mathlib 版本，便于使用机器检查定理和证明。\n\n`#形式化数学` `#Lean 4`\n\n### [p-e-w/heretic](https://github.com/p-e-w/heretic)\n\n- ⭐ 总 star 46,025\n- 🔥 本周 star 2,057 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/a030f595-67ef-49a6-9d9a-779fdf752b58_4550e212.png)\n\n用于研究可本地运行的语言模型行为的项目，关注模型拒答倾向。仓库当前 README 已标明归档。\n\n`#语言模型` `#模型行为`\n\n## 设计规范与生成式界面\n\n### [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)\n\n- ⭐ 总 star 135,767\n- 🔥 本周 star 5,939 stars this week\n\n整理许多公开网站与产品的设计规范示例，把配色、字体、间距和组件风格写成 DESIGN.md，让编程 Agent 按指定风格生成界面。\n\n`#DESIGN.md` `#设计规范` `#前端`\n\n### [thesysdev/openui](https://github.com/thesysdev/openui)\n\n- ⭐ 总 star 19,267\n- 🔥 本周 star 3,232 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/demo_51dfe849.gif)\n\n用紧凑的结构化语言表达模型生成的界面，将流式输出渲染为应用允许的图表、表单等组件，提供 React、Vue、Svelte 和 Angular 运行时。\n\n`#生成式 UI` `#流式渲染` `#前端`\n\n### [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)\n\n- ⭐ 总 star 79,901\n- 🔥 本周 star 4,658 stars this week\n- 💻 HTML\n\n![](https://cdn.xiaowo.live/hero-light_65f27c50.webp)\n\n为编程 Agent 提供架构图和流程图等图示的设计技能，生成可独立打开的 HTML/SVG，适合把技术流程做成文档插图。\n\n`#Agent Skills` `#架构图` `#SVG`\n\n### [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)\n\n- ⭐ 总 star 16,962\n- 🔥 本周 star 2,853 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://stitch.withgoogle.com\n\nGoogle Stitch 的 Agent 技能集合，覆盖界面设计、设计系统管理和前端工作流，部分操作通过 Stitch MCP 完成。\n\n`#Agent Skills` `#Stitch` `#界面设计`\n\n## Agent 技能与团队协作\n\n### [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)\n\n- ⭐ 总 star 81,447\n- 🔥 本周 star 4,233 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/last30days-ad_db9a1490.gif)\n\n面向 Agent 的近期信息检索技能。它从社区、视频站点和其他来源聚合近 30 天的讨论，并按来源和热度整理证据。\n\n`#Agent Skills` `#近期信息` `#跨平台检索`\n\n### [stablyai/orca](https://github.com/stablyai/orca)\n\n- ⭐ 总 star 160,150\n- 🔥 本周 star 15,240 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://orca.dev\n\n![](https://cdn.xiaowo.live/readme-hero_df58a5cf.jpg)\n\n用于在多个工作区并行运行编程 Agent 的桌面工具，支持让一个协调 Agent 分派工作，也可接入远程运行环境并从移动端查看进度。\n\n`#编程 Agent` `#多任务协作` `#工作区`\n\n### [obra/superpowers](https://github.com/obra/superpowers)\n\n- ⭐ 总 star 333,894\n- 🔥 本周 star 5,642 stars this week\n- 💻 Shell\n\n把需求澄清、方案设计、分步实施和验证等软件工程做法整理为可组合的 Agent 技能。\n\n`#Agent Skills` `#软件开发` `#工程流程`\n\n### [yc-software/qm](https://github.com/yc-software/qm)\n\n- ⭐ 总 star 16,419\n- 🔥 本周 star 405 stars this week\n- 💻 TypeScript\n\n可部署到团队环境的 Agent 运行框架，支持在 Slack 或 Web 协作，区分个人与共享配置，并可运行计划任务。\n\n`#团队 Agent` `#Slack` `#协同`\n\n### [cursor/plugins](https://github.com/cursor/plugins)\n\n- ⭐ 总 star 22,108\n- 🔥 本周 star 1,798 stars this week\n- 💻 TypeScript\n\nCursor 的插件规范与公开插件示例仓库，展示如何打包技能、工具配置和外部服务集成。\n\n`#Cursor` `#插件规范` `#集成示例`\n\n## 内容制作\n\n### [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip)\n\n- ⭐ 总 star 22,638\n- 🔥 本周 star 4,162 stars this week\n- 💻 Python\n- 🔗 官网： https://autoclip.tv/en/\n\n![](https://cdn.xiaowo.live/style-cloner-bar_2a28916c.png)\n\n开源视频剪辑桌面工具，把长视频、访谈或直播回放拆成适合发布的短片，支持生成字幕、封面和发布文案。\n\n`#视频剪辑` `#字幕` `#桌面应用`\n\n## 远程协作与基础软件\n\n### [kunkundi/crossdesk](https://github.com/kunkundi/crossdesk)\n\n- ⭐ 总 star 12,059\n- 🔥 本周 star 2,822 stars this week\n- 💻 C++\n- 🔗 官网： https://www.crossdesk.cn/\n\n跨平台远程桌面工具，能从桌面、浏览器等客户端访问已授权设备，提供多设备预览，并支持自托管。\n\n`#远程桌面` `#自托管` `#跨平台`\n\n### [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin)\n\n- ⭐ 总 star 91,684\n- 🔥 本周 star 724 stars this week\n- 💻 C++\n- 🔗 官网： https://bitcoincore.org\n\nBitcoin Core 的开发与集成仓库，维护比特币全节点和钱包相关实现，包含代码、自动化测试及发布前验证流程。\n\n`#比特币` `#节点软件` `#C++`\n",
+      "word_count": 861,
+      "reading_time": 4
+    },
     {
       "id": "2026-11-30",
       "slug": "2026-11-30",

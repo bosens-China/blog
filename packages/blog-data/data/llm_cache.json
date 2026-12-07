@@ -4623,5 +4623,22 @@
       }
     ],
     "new_columns": []
+  },
+  "columns_incremental_11105b7c8f42d40183697cd2ac695153": {
+    "existing_updates": [],
+    "new_columns": [
+      {
+        "id": "source-code-analysis",
+        "name": "开源项目源码解析",
+        "article_ids": [
+          1955954444,
+          1951726236,
+          1115786958
+        ]
+      }
+    ]
+  },
+  "column_desc_d1165029dd3c1eecb9caea9b0b0c46cb": {
+    "description": "挑选体积小、结构清晰的开源项目，沿着调用链从入口一路读到核心机制：resso 借 Proxy 与 useSyncExternalStore 完成组件更新，koa 用 compose 的递归串起洋葱模型，create-vite 从命令行参数解析走到交互式提问与模板写入。"
   }
 }

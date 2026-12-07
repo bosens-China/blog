@@ -673,7 +673,7 @@
           "unstable_batchedUpdates"
         ]
       },
-      "series": null
+      "series": "开源项目源码解析"
     },
     "1951726236": {
       "seo": {
@@ -686,7 +686,7 @@
           "dispatch"
         ]
       },
-      "series": null
+      "series": "开源项目源码解析"
     },
     "1849714138": {
       "seo": {
@@ -803,7 +803,7 @@
           "monorepo"
         ]
       },
-      "series": null
+      "series": "开源项目源码解析"
     },
     "1103349199": {
       "seo": {
@@ -1723,7 +1723,17 @@
         473943664,
         1849714138
       ]
+    },
+    {
+      "id": "source-code-analysis",
+      "name": "开源项目源码解析",
+      "description": "挑选体积小、结构清晰的开源项目，沿着调用链从入口一路读到核心机制：resso 借 Proxy 与 useSyncExternalStore 完成组件更新，koa 用 compose 的递归串起洋葱模型，create-vite 从命令行参数解析走到交互式提问与模板写入。",
+      "article_ids": [
+        1955954444,
+        1951726236,
+        1115786958
+      ]
     }
   ],
-  "generated_at": "2026-12-01 00:17:19.661806"
+  "generated_at": "2026-12-07 00:15:58.001853"
 }
