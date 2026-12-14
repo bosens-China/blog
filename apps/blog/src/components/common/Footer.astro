@@ -8,12 +8,25 @@ interface FooterLink {
   label: string;
   href: string;
   external?: boolean;
+  track?: string;
+  trackTarget?: string;
 }
 
 const links: FooterLink[] = [
   ...(about.visible ? [{ label: '关于', href: routes.about() }] : []),
-  { label: 'GitHub', href: authorGithub, external: true },
-  { label: '文章 RSS', href: routes.rss() },
+  {
+    label: 'GitHub',
+    href: authorGithub,
+    external: true,
+    track: 'outbound_click',
+    trackTarget: 'github',
+  },
+  {
+    label: '文章 RSS',
+    href: routes.rss(),
+    track: 'rss_subscribe',
+    trackTarget: 'footer',
+  },
 ];
 
 const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
@@ -43,6 +56,8 @@ const copyrightYears =
             <a
               href={link.href}
               {...(link.external ? externalAttrs : {})}
+              data-track={link.track}
+              data-track-target={link.trackTarget}
               class="text-base-text-light hover:text-base-text transition-colors duration-150"
             >
               {link.label}
@@ -55,6 +70,7 @@ const copyrightYears =
         <button
           id="theme-toggle"
           type="button"
+          data-track="theme_toggle"
           class="inline-flex items-center justify-center w-8.5 h-8.5 rounded-lg text-base-text-light hover:text-base-text hover:bg-base-fill/50 transition-colors duration-150 cursor-pointer"
           aria-label="主题：跟随系统，点击切换为浅色"
           title="跟随系统"

@@ -109,6 +109,7 @@ export function ChatInput({
           ) : (
             <button
               onClick={onSend}
+              data-track="ask_ai_send"
               aria-label="发送消息"
               disabled={
                 !inputValue.trim() || limitStatus?.is_blocked || !limitStatus

@@ -177,7 +177,7 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
       <span class="icon-no-wrap" aria-hidden="true">${noWrapIcon}</span>
       <span class="icon-wrap" aria-hidden="true">${wrapIcon}</span>
     </button>
-    <button type="button" class="code-btn copy-btn" aria-label="复制代码" title="复制代码">
+    <button type="button" class="code-btn copy-btn" data-track="code_copy" data-track-lang="${md.utils.escapeHtml(lang || 'text')}" aria-label="复制代码" title="复制代码">
       <span class="copy-icon" aria-hidden="true">${copyIcon}</span>
     </button>
   `;

@@ -1,6 +1,14 @@
+interface LitePulseTracker {
+  track: (eventName: string, props?: Record<string, unknown>) => void;
+  pageview: (customPath?: string) => void;
+  identify: (userId: string | null, traits?: Record<string, unknown>) => void;
+}
+
 interface Window {
   getTheme: () => string;
   applyTheme: (theme: string) => void;
+  litepulse?: LitePulseTracker;
+  tracker?: LitePulseTracker;
   pagefind?: {
     options: (options: any) => Promise<void>;
     search: (term: string) => Promise<{

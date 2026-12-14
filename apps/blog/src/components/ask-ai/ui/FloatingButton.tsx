@@ -10,6 +10,7 @@ export function FloatingButton({ isOpen, onClick }: FloatingButtonProps) {
   return (
     <button
       type="button"
+      data-track="ask_ai_open"
       onClick={onClick}
       className={`btn-floating z-40 right-[max(1.5rem,env(safe-area-inset-right,0px))] md:right-8 bottom-[max(1.5rem,env(safe-area-inset-bottom,0px))] md:bottom-8 ${
         isOpen ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100'

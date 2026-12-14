@@ -17,6 +17,17 @@ export default defineConfig({
         url: true,
         default: 'http://localhost:8000',
       }),
+      PUBLIC_LITEPULSE_URL: envField.string({
+        context: 'client',
+        access: 'public',
+        url: true,
+        default: 'https://litepulse.xiaowo.live',
+      }),
+      PUBLIC_LITEPULSE_KEY: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
     },
   },
   // 从环境变量读取静态网站域名，用于生成正确的 sitemap 和 canonical URL

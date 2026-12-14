@@ -261,6 +261,8 @@ export default function Search() {
                 <li key={result.id}>
                   <a
                     href={result.data.url}
+                    data-track="search_result_click"
+                    data-track-url={result.data.url}
                     className={`block p-3 rounded-lg transition-colors group ${
                       index === selectedIndex
                         ? 'bg-base-hover'
@@ -337,6 +339,7 @@ export default function Search() {
     <>
       <button
         type="button"
+        data-track="search_open"
         onClick={toggleSearch}
         className="h-8.5 px-2 sm:px-2.5 flex items-center gap-2 rounded-lg text-xs text-base-text-light hover:text-base-text hover:bg-base-fill/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-text-light cursor-pointer"
         aria-label="搜索"

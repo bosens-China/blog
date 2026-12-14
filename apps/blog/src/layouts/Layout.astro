@@ -6,6 +6,7 @@ import Footer from '@/components/common/Footer.astro';
 import ThemeScript from '@/components/common/ThemeScript.astro';
 import PlatformScript from '@/components/common/PlatformScript.astro';
 import { Font } from 'astro:assets';
+import { PUBLIC_LITEPULSE_KEY, PUBLIC_LITEPULSE_URL } from 'astro:env/client';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -34,6 +35,10 @@ const siteUrl = Astro.site ? Astro.site.origin : '';
 const canonicalURL = siteUrl ? new URL(Astro.url.pathname, siteUrl) : null;
 const socialImageURL = siteUrl ? new URL(image, siteUrl) : image;
 const imgDomain = import.meta.env.PUBLIC_DOGECLOUD_IMAGE_DOMAIN;
+const litePulseScriptUrl =
+  !import.meta.env.DEV && PUBLIC_LITEPULSE_KEY
+    ? `${PUBLIC_LITEPULSE_URL.replace(/\/$/, '')}/t.js`
+    : null;
 ---
 
 <!doctype html>
@@ -72,6 +77,17 @@ const imgDomain = import.meta.env.PUBLIC_DOGECLOUD_IMAGE_DOMAIN;
     <meta property="og:image" content={socialImageURL} />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:site_name" content="小蜗的个人博客" />
+
+    {
+      litePulseScriptUrl && PUBLIC_LITEPULSE_KEY && (
+        <script
+          is:inline
+          defer
+          src={litePulseScriptUrl}
+          data-key={PUBLIC_LITEPULSE_KEY}
+        />
+      )
+    }
 
     <ClientRouter fallback="swap" />
   </head>
