@@ -4687,5 +4687,17 @@
   },
   "column_desc_f9213a646be7001405024b2b6bcfb403": {
     "description": "围绕 TypeScript 的实践记录：先整理类型收窄的几种写法，让异步队列库在 status 为 error 时推导出 Error；再说明用 TypeScript 编写 CLI 程序的入口脚本、模板资源处理，以及 tsc、Rollup 与 ts-node 三种构建方式的差异。"
+  },
+  "columns_incremental_6fd97c04bd3dbcec872c80d5af7a5e4c": {
+    "existing_updates": [
+      {
+        "id": "js-core-mechanics",
+        "article_ids": [
+          1085665053,
+          1085661652
+        ]
+      }
+    ],
+    "new_columns": []
   }
 }
