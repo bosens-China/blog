@@ -87,6 +87,8 @@ jobs:
           DOGECLOUD_STATIC_DOMAIN: ${{ vars.DOGECLOUD_STATIC_DOMAIN }}
           PUBLIC_DOGECLOUD_IMAGE_DOMAIN: ${{ vars.DOGECLOUD_IMAGE_DOMAIN }}
           PUBLIC_BLOG_API_URL: ${{ vars.PUBLIC_BLOG_API_URL }}
+          PUBLIC_LITEPULSE_URL: ${{ vars.PUBLIC_LITEPULSE_URL }}
+          PUBLIC_LITEPULSE_KEY: ${{ vars.PUBLIC_LITEPULSE_KEY }}
 
       - name: Build Astro Frontend
         run: pnpm --filter blog build
@@ -94,6 +96,8 @@ jobs:
           DOGECLOUD_STATIC_DOMAIN: ${{ vars.DOGECLOUD_STATIC_DOMAIN }}
           PUBLIC_DOGECLOUD_IMAGE_DOMAIN: ${{ vars.DOGECLOUD_IMAGE_DOMAIN }}
           PUBLIC_BLOG_API_URL: ${{ vars.PUBLIC_BLOG_API_URL }}
+          PUBLIC_LITEPULSE_URL: ${{ vars.PUBLIC_LITEPULSE_URL }}
+          PUBLIC_LITEPULSE_KEY: ${{ vars.PUBLIC_LITEPULSE_KEY }}
 
       - name: Commit and Push Changes
         run: |
