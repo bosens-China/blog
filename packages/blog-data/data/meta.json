@@ -141,7 +141,7 @@
           "熵管理"
         ]
       },
-      "series": null
+      "series": "Agent 架构与工程"
     },
     "4085676217": {
       "seo": {
@@ -180,7 +180,7 @@
           "RAG"
         ]
       },
-      "series": null
+      "series": "Agent 架构与工程"
     },
     "3878736717": {
       "seo": {
@@ -504,7 +504,7 @@
           "Less"
         ]
       },
-      "series": null
+      "series": "前端构建工具实践"
     },
     "2390467909": {
       "seo": {
@@ -751,7 +751,7 @@
           "never"
         ]
       },
-      "series": null
+      "series": "TypeScript 实践"
     },
     "1254826397": {
       "seo": {
@@ -816,7 +816,7 @@
           "ts-node"
         ]
       },
-      "series": null
+      "series": "TypeScript 实践"
     },
     "1089747064": {
       "seo": {
@@ -1187,7 +1187,7 @@
           "Content Security Policy"
         ]
       },
-      "series": null
+      "series": "JS 语言核心机制"
     },
     "544505720": {
       "seo": {
@@ -1419,7 +1419,7 @@
           "JavaScript"
         ]
       },
-      "series": null
+      "series": "JS 语言核心机制"
     },
     "479666633": {
       "seo": {
@@ -1445,7 +1445,7 @@
           "ES5"
         ]
       },
-      "series": null
+      "series": "JS 语言核心机制"
     },
     "479646858": {
       "seo": {
@@ -1458,7 +1458,7 @@
           "terser"
         ]
       },
-      "series": null
+      "series": "前端构建工具实践"
     },
     "479484473": {
       "seo": {
@@ -1628,7 +1628,9 @@
         4085676217,
         4064949534,
         3830022197,
-        3508343190
+        3508343190,
+        4015184789,
+        4177155500
       ]
     },
     {
@@ -1733,7 +1735,35 @@
         1951726236,
         1115786958
       ]
+    },
+    {
+      "id": "js-core-mechanics",
+      "name": "JS 语言核心机制",
+      "description": "围绕 JavaScript 语言核心机制展开：原型与原型链的创建过程与属性查找路径、变量声明在初始化与赋值两个阶段的优先级规则，以及跨环境获取全局对象的方式与兼容处理。",
+      "article_ids": [
+        479671441,
+        479656673,
+        547208786
+      ]
+    },
+    {
+      "id": "frontend-build-tools",
+      "name": "前端构建工具实践",
+      "description": "记录一个 Vue 2 项目从 VueCLI 迁移到 Rsbuild 的过程，涉及依赖清理、alias、Less 与 SCSS、JSX 和 Node Polyfill 配置；另一篇用 Rollup 从零搭建可复用模块，配置 ESM 与 UMD 输出、Babel 按需转译和 TypeScript 支持。",
+      "article_ids": [
+        2429302495,
+        479646858
+      ]
+    },
+    {
+      "id": "typescript-practice",
+      "name": "TypeScript 实践",
+      "description": "围绕 TypeScript 的实践记录：先整理类型收窄的几种写法，让异步队列库在 status 为 error 时推导出 Error；再说明用 TypeScript 编写 CLI 程序的入口脚本、模板资源处理，以及 tsc、Rollup 与 ts-node 三种构建方式的差异。",
+      "article_ids": [
+        1361066184,
+        1103349199
+      ]
     }
   ],
-  "generated_at": "2026-12-07 00:15:58.001853"
+  "generated_at": "2026-12-14 00:05:09.810530"
 }

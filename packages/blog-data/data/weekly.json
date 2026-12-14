@@ -1,8 +1,367 @@
 {
-  "generated_at": "2026-12-07T00:18:06.525633+00:00",
+  "generated_at": "2026-12-14T00:08:30.252642+00:00",
   "feed_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml",
-  "last_build_date": "2026-12-07T00:13:19+00:00",
+  "last_build_date": "2026-12-14T00:02:57+00:00",
   "items": [
+    {
+      "id": "2026-12-14",
+      "slug": "2026-12-14",
+      "title": "GitHub 一周热点 · 第 26 期",
+      "source_title": "第 26 期 · 2026-12-14",
+      "description": "本期收录 19 个项目",
+      "pub_date": "2026-12-14",
+      "rss_pub_date": "2026-12-14T00:02:57+00:00",
+      "source_url": "https://github.com/bosens-China/Weekly-trend/blob/master/reports/2026_12_14/README.md",
+      "raw_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_14/README.md",
+      "report_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_14/report.json",
+      "source": "GitHub Trending 官方周榜，采集于北京时间 2026-12-14 08:00 左右；https://github.com/trending?since=weekly",
+      "issue": 26,
+      "date": "2026-12-14",
+      "report_generated_at": "2026-12-14T00:02:57.000Z",
+      "project_count": 19,
+      "category_count": 4,
+      "categories": [
+        {
+          "name": "本地模型与推理",
+          "items": [
+            {
+              "repo": "magnitudedev/magnitude",
+              "url": "https://github.com/magnitudedev/magnitude",
+              "description": "",
+              "language": "Rust",
+              "total_stars": "19,003",
+              "period_stars": "8,800 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "本地推理引擎，将模型分布在显卡、内存和 SSD 上运行，支持多种芯片，并提供桌面端及 Agent 接入。",
+              "tags": [
+                "本地推理"
+              ]
+            },
+            {
+              "repo": "jesdga95/basalt",
+              "url": "https://github.com/jesdga95/basalt",
+              "description": "",
+              "language": "C++",
+              "total_stars": "6,783",
+              "period_stars": "3,397 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/frontend_a2d63c43.webp",
+              "source_image": "https://raw.githubusercontent.com/jesdga95/basalt/HEAD/docs/img/frontend.webp",
+              "summary": "面向 NVIDIA Blackwell 的本地大模型推理引擎，支持将混合专家模型中放不下的专家放在系统内存，并提供 Web 界面。",
+              "tags": [
+                "推理引擎"
+              ]
+            },
+            {
+              "repo": "Niko1221/Strata",
+              "url": "https://github.com/Niko1221/Strata",
+              "description": "",
+              "language": "C++",
+              "total_stars": "62,537",
+              "period_stars": "9,653 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "本地 AI 桌面应用和推理引擎，支持在多种消费级硬件上运行模型，用于聊天、编程和图像相关任务。",
+              "tags": [
+                "本地 AI"
+              ]
+            },
+            {
+              "repo": "PurpleDoubleD/locally-uncensored",
+              "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "8,558",
+              "period_stars": "3,362 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "本地 AI 桌面工作台，集成模型聊天、图像和视频生成以及编程 Agent，支持 Windows 和 Linux。",
+              "tags": [
+                "AI 工作台"
+              ]
+            },
+            {
+              "repo": "unslothai/unsloth",
+              "url": "https://github.com/unslothai/unsloth",
+              "description": "",
+              "language": "Python",
+              "total_stars": "83,845",
+              "period_stars": "2,418 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/unsloth-desktop-qwen4_d85228f3.png",
+              "source_image": "https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth-desktop-qwen4.png",
+              "summary": "提供本地运行和训练语言模型及扩散模型的工具和桌面界面，支持多种模型与格式。",
+              "tags": [
+                "模型训练"
+              ]
+            },
+            {
+              "repo": "jundot/omlx",
+              "url": "https://github.com/jundot/omlx",
+              "description": "",
+              "language": "Python",
+              "total_stars": "25,665",
+              "period_stars": "1,041 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/omlx_dashboard_f39f649d.png",
+              "source_image": "https://raw.githubusercontent.com/jundot/omlx/HEAD/docs/images/omlx_dashboard.png",
+              "summary": "面向 Apple Silicon 的本地推理服务，提供连续批处理、内存与 SSD 分层 KV 缓存和 macOS 菜单栏管理。",
+              "tags": [
+                "Apple Silicon"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Agent 工具与工作流",
+          "items": [
+            {
+              "repo": "RinDig/icm-architect",
+              "url": "https://github.com/RinDig/icm-architect",
+              "description": "",
+              "language": "Python",
+              "total_stars": "11,984",
+              "period_stars": "5,251 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "遵循 Agent Skills 格式，将工作流程设计成由目录和 Markdown 文件组成的 ICM 工作区，也可重整现有目录。",
+              "tags": [
+                "Agent Skills"
+              ]
+            },
+            {
+              "repo": "mksglu/context-mode",
+              "url": "https://github.com/mksglu/context-mode",
+              "description": "",
+              "language": "JavaScript",
+              "total_stars": "39,030",
+              "period_stars": "3,596 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "编程 Agent 本地插件，在沙箱中处理工具输出并写入 SQLite 索引，通过检索只返回相关内容以节省上下文。",
+              "tags": [
+                "上下文管理"
+              ]
+            },
+            {
+              "repo": "stablyai/orca",
+              "url": "https://github.com/stablyai/orca",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "179,618",
+              "period_stars": "19,830 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg",
+              "source_image": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+              "summary": "用于组织和运行多个编程 Agent 的应用，可在并行工作区中协调任务，支持桌面、移动端和远程运行。",
+              "tags": [
+                "多 Agent"
+              ]
+            },
+            {
+              "repo": "andrewyng/openworker",
+              "url": "https://github.com/andrewyng/openworker",
+              "description": "",
+              "language": "Python",
+              "total_stars": "23,465",
+              "period_stars": "2,385 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/how-it-works_2bb687a4.png",
+              "source_image": "https://raw.githubusercontent.com/andrewyng/openworker/HEAD/docs/assets/how-it-works.png",
+              "summary": "提供用于研究、写作和代码审查的 Agent 桌面应用，以及构建 Agent 应用的 harness SDK，支持配置模型和操作权限。",
+              "tags": [
+                "Agent 工作台"
+              ]
+            },
+            {
+              "repo": "jackwener/OpenCLI",
+              "url": "https://github.com/jackwener/OpenCLI",
+              "description": "",
+              "language": "JavaScript",
+              "total_stars": "33,324",
+              "period_stars": "1,483 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "将网站操作封装为命令行接口，并通过已登录的 Chrome 会话执行页面导航、交互和信息提取，供人和 Agent 使用。",
+              "tags": [
+                "浏览器自动化"
+              ]
+            },
+            {
+              "repo": "hindsightai/hindsight",
+              "url": "https://github.com/hindsightai/hindsight",
+              "description": "",
+              "language": "Python",
+              "total_stars": "72,557",
+              "period_stars": "7,709 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Agent 长期记忆系统，提供信息保存、检索和反思等能力，可供应用或 Agent 接入以积累和使用历史信息。",
+              "tags": [
+                "Agent 记忆"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "界面设计与可视化",
+          "items": [
+            {
+              "repo": "thesysdev/openui",
+              "url": "https://github.com/thesysdev/openui",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "23,391",
+              "period_stars": "4,643 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/demo_f23f77a6.gif",
+              "source_image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/demo.gif",
+              "summary": "生成式 UI 框架，以面向流式输出的 OpenUI Lang 描述组件，并在多个前端框架中渲染图表、表单等交互界面。",
+              "tags": [
+                "生成式 UI"
+              ]
+            },
+            {
+              "repo": "VoltAgent/awesome-design-md",
+              "url": "https://github.com/VoltAgent/awesome-design-md",
+              "description": "",
+              "language": "",
+              "total_stars": "140,126",
+              "period_stars": "4,664 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "收集网站设计系统的 DESIGN.md 分析，把配色、字体和组件等设计约定提供给编程 Agent 使用。",
+              "tags": [
+                "设计规范"
+              ]
+            },
+            {
+              "repo": "tt-a1i/archify",
+              "url": "https://github.com/tt-a1i/archify",
+              "description": "",
+              "language": "JavaScript",
+              "total_stars": "109,638",
+              "period_stars": "5,253 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/archify-readme-hero_4ac5e87c.png",
+              "source_image": "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-readme-hero.png",
+              "summary": "Agent 技能，将想法、计划或代码库转换成交互式 HTML 图表，支持架构诊断以及代码变更讲解。",
+              "tags": [
+                "交互图表"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "平台与安全",
+          "items": [
+            {
+              "repo": "langbot-app/LangBot",
+              "url": "https://github.com/langbot-app/LangBot",
+              "description": "",
+              "language": "Python",
+              "total_stars": "24,404",
+              "period_stars": "4,981 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/langbot-overview_db3c5c63.png",
+              "source_image": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/res/langbot-overview.png",
+              "summary": "用于将 AI Agent 接入聊天平台的应用，提供工作流、知识库和插件，并支持多种消息渠道。",
+              "tags": [
+                "聊天机器人"
+              ]
+            },
+            {
+              "repo": "BitterSecurity/Decepticon",
+              "url": "https://github.com/BitterSecurity/Decepticon",
+              "description": "",
+              "language": "Python",
+              "total_stars": "11,800",
+              "period_stars": "3,924 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/01-workspace_3ba10d44.png",
+              "source_image": "https://raw.githubusercontent.com/BitterSecurity/Decepticon/HEAD/assets/web-preview/01-workspace.png",
+              "summary": "面向红队安全测试的自主 Agent 项目，包含命令行工具及展示测试过程的工作区；仓库称正在迁移至 Rust。",
+              "tags": [
+                "红队安全"
+              ]
+            },
+            {
+              "repo": "Infisical/infisical",
+              "url": "https://github.com/Infisical/infisical",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "34,010",
+              "period_stars": "1,735 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/infisical_github_repo4_1f3a4924.png",
+              "source_image": "https://raw.githubusercontent.com/Infisical/infisical/HEAD/img/infisical_github_repo4.png",
+              "summary": "安全基础设施平台，集中管理应用密钥、证书、加密密钥和特权访问，并提供 Agent 访问管理能力。",
+              "tags": [
+                "密钥管理"
+              ]
+            },
+            {
+              "repo": "koala73/worldmonitor",
+              "url": "https://github.com/koala73/worldmonitor",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "94,138",
+              "period_stars": "2,340 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "实时全球信息仪表盘，聚合新闻、地缘政治和基础设施相关信息，提供 REST API 与 MCP 接口。",
+              "tags": [
+                "信息监测"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "https://cdn.xiaowo.live/frontend_a2d63c43.webp",
+        "https://cdn.xiaowo.live/unsloth-desktop-qwen4_d85228f3.png",
+        "https://cdn.xiaowo.live/omlx_dashboard_f39f649d.png",
+        "https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg",
+        "https://cdn.xiaowo.live/how-it-works_2bb687a4.png",
+        "https://cdn.xiaowo.live/demo_f23f77a6.gif",
+        "https://cdn.xiaowo.live/archify-readme-hero_4ac5e87c.png",
+        "https://cdn.xiaowo.live/langbot-overview_db3c5c63.png",
+        "https://cdn.xiaowo.live/01-workspace_3ba10d44.png",
+        "https://cdn.xiaowo.live/infisical_github_repo4_1f3a4924.png"
+      ],
+      "body": "# GitHub 一周热点 · 第 26 期\n\n## 本地模型与推理\n\n### [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)\n\n- ⭐ 总 star 19,003\n- 🔥 本周 star 8,800 stars this week\n- 💻 Rust\n\n本地推理引擎，将模型分布在显卡、内存和 SSD 上运行，支持多种芯片，并提供桌面端及 Agent 接入。\n\n`#本地推理`\n\n### [jesdga95/basalt](https://github.com/jesdga95/basalt)\n\n- ⭐ 总 star 6,783\n- 🔥 本周 star 3,397 stars this week\n- 💻 C++\n\n![](https://cdn.xiaowo.live/frontend_a2d63c43.webp)\n\n面向 NVIDIA Blackwell 的本地大模型推理引擎，支持将混合专家模型中放不下的专家放在系统内存，并提供 Web 界面。\n\n`#推理引擎`\n\n### [Niko1221/Strata](https://github.com/Niko1221/Strata)\n\n- ⭐ 总 star 62,537\n- 🔥 本周 star 9,653 stars this week\n- 💻 C++\n\n本地 AI 桌面应用和推理引擎，支持在多种消费级硬件上运行模型，用于聊天、编程和图像相关任务。\n\n`#本地 AI`\n\n### [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored)\n\n- ⭐ 总 star 8,558\n- 🔥 本周 star 3,362 stars this week\n- 💻 TypeScript\n\n本地 AI 桌面工作台，集成模型聊天、图像和视频生成以及编程 Agent，支持 Windows 和 Linux。\n\n`#AI 工作台`\n\n### [unslothai/unsloth](https://github.com/unslothai/unsloth)\n\n- ⭐ 总 star 83,845\n- 🔥 本周 star 2,418 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/unsloth-desktop-qwen4_d85228f3.png)\n\n提供本地运行和训练语言模型及扩散模型的工具和桌面界面，支持多种模型与格式。\n\n`#模型训练`\n\n### [jundot/omlx](https://github.com/jundot/omlx)\n\n- ⭐ 总 star 25,665\n- 🔥 本周 star 1,041 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/omlx_dashboard_f39f649d.png)\n\n面向 Apple Silicon 的本地推理服务，提供连续批处理、内存与 SSD 分层 KV 缓存和 macOS 菜单栏管理。\n\n`#Apple Silicon`\n\n## Agent 工具与工作流\n\n### [RinDig/icm-architect](https://github.com/RinDig/icm-architect)\n\n- ⭐ 总 star 11,984\n- 🔥 本周 star 5,251 stars this week\n- 💻 Python\n\n遵循 Agent Skills 格式，将工作流程设计成由目录和 Markdown 文件组成的 ICM 工作区，也可重整现有目录。\n\n`#Agent Skills`\n\n### [mksglu/context-mode](https://github.com/mksglu/context-mode)\n\n- ⭐ 总 star 39,030\n- 🔥 本周 star 3,596 stars this week\n- 💻 JavaScript\n\n编程 Agent 本地插件，在沙箱中处理工具输出并写入 SQLite 索引，通过检索只返回相关内容以节省上下文。\n\n`#上下文管理`\n\n### [stablyai/orca](https://github.com/stablyai/orca)\n\n- ⭐ 总 star 179,618\n- 🔥 本周 star 19,830 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg)\n\n用于组织和运行多个编程 Agent 的应用，可在并行工作区中协调任务，支持桌面、移动端和远程运行。\n\n`#多 Agent`\n\n### [andrewyng/openworker](https://github.com/andrewyng/openworker)\n\n- ⭐ 总 star 23,465\n- 🔥 本周 star 2,385 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/how-it-works_2bb687a4.png)\n\n提供用于研究、写作和代码审查的 Agent 桌面应用，以及构建 Agent 应用的 harness SDK，支持配置模型和操作权限。\n\n`#Agent 工作台`\n\n### [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)\n\n- ⭐ 总 star 33,324\n- 🔥 本周 star 1,483 stars this week\n- 💻 JavaScript\n\n将网站操作封装为命令行接口，并通过已登录的 Chrome 会话执行页面导航、交互和信息提取，供人和 Agent 使用。\n\n`#浏览器自动化`\n\n### [hindsightai/hindsight](https://github.com/hindsightai/hindsight)\n\n- ⭐ 总 star 72,557\n- 🔥 本周 star 7,709 stars this week\n- 💻 Python\n\nAgent 长期记忆系统，提供信息保存、检索和反思等能力，可供应用或 Agent 接入以积累和使用历史信息。\n\n`#Agent 记忆`\n\n## 界面设计与可视化\n\n### [thesysdev/openui](https://github.com/thesysdev/openui)\n\n- ⭐ 总 star 23,391\n- 🔥 本周 star 4,643 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/demo_f23f77a6.gif)\n\n生成式 UI 框架，以面向流式输出的 OpenUI Lang 描述组件，并在多个前端框架中渲染图表、表单等交互界面。\n\n`#生成式 UI`\n\n### [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)\n\n- ⭐ 总 star 140,126\n- 🔥 本周 star 4,664 stars this week\n\n收集网站设计系统的 DESIGN.md 分析，把配色、字体和组件等设计约定提供给编程 Agent 使用。\n\n`#设计规范`\n\n### [tt-a1i/archify](https://github.com/tt-a1i/archify)\n\n- ⭐ 总 star 109,638\n- 🔥 本周 star 5,253 stars this week\n- 💻 JavaScript\n\n![](https://cdn.xiaowo.live/archify-readme-hero_4ac5e87c.png)\n\nAgent 技能，将想法、计划或代码库转换成交互式 HTML 图表，支持架构诊断以及代码变更讲解。\n\n`#交互图表`\n\n## 平台与安全\n\n### [langbot-app/LangBot](https://github.com/langbot-app/LangBot)\n\n- ⭐ 总 star 24,404\n- 🔥 本周 star 4,981 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/langbot-overview_db3c5c63.png)\n\n用于将 AI Agent 接入聊天平台的应用，提供工作流、知识库和插件，并支持多种消息渠道。\n\n`#聊天机器人`\n\n### [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)\n\n- ⭐ 总 star 11,800\n- 🔥 本周 star 3,924 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/01-workspace_3ba10d44.png)\n\n面向红队安全测试的自主 Agent 项目，包含命令行工具及展示测试过程的工作区；仓库称正在迁移至 Rust。\n\n`#红队安全`\n\n### [Infisical/infisical](https://github.com/Infisical/infisical)\n\n- ⭐ 总 star 34,010\n- 🔥 本周 star 1,735 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/infisical_github_repo4_1f3a4924.png)\n\n安全基础设施平台，集中管理应用密钥、证书、加密密钥和特权访问，并提供 Agent 访问管理能力。\n\n`#密钥管理`\n\n### [koala73/worldmonitor](https://github.com/koala73/worldmonitor)\n\n- ⭐ 总 star 94,138\n- 🔥 本周 star 2,340 stars this week\n- 💻 TypeScript\n\n实时全球信息仪表盘，聚合新闻、地缘政治和基础设施相关信息，提供 REST API 与 MCP 接口。\n\n`#信息监测`\n",
+      "word_count": 1027,
+      "reading_time": 5
+    },
     {
       "id": "2026-12-07",
       "slug": "2026-12-07",
