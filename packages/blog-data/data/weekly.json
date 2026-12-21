@@ -1,8 +1,263 @@
 {
-  "generated_at": "2026-12-14T00:08:30.252642+00:00",
+  "generated_at": "2026-12-21T00:14:42.207794+00:00",
   "feed_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml",
-  "last_build_date": "2026-12-14T00:02:57+00:00",
+  "last_build_date": "2026-12-21T00:12:30+00:00",
   "items": [
+    {
+      "id": "2026-12-21",
+      "slug": "2026-12-21",
+      "title": "GitHub 一周热点 · 第 27 期",
+      "source_title": "第 27 期 · 2026-12-21",
+      "description": "本期收录 13 个项目",
+      "pub_date": "2026-12-21",
+      "rss_pub_date": "2026-12-21T00:12:30+00:00",
+      "source_url": "https://github.com/bosens-China/Weekly-trend/blob/master/reports/2026_12_21/README.md",
+      "raw_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_21/README.md",
+      "report_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_21/report.json",
+      "source": "GitHub Trending 官方周榜，采集于北京时间 2026-12-21 08:11–08:12；https://github.com/trending?since=weekly",
+      "issue": 27,
+      "date": "2026-12-21",
+      "report_generated_at": "2026-12-21T00:12:30.263Z",
+      "project_count": 13,
+      "category_count": 3,
+      "categories": [
+        {
+          "name": "Agent 技能与协作",
+          "items": [
+            {
+              "repo": "openai/plugins",
+              "url": "https://github.com/openai/plugins",
+              "description": "",
+              "language": "JavaScript",
+              "total_stars": "12,436",
+              "period_stars": "3,746 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "OpenAI 的 Codex 插件示例库，展示怎样把 Skill、外部工具和配置封装成可分发的插件。比如团队想让 Codex 按已有设计系统把 Figma 界面变成代码，可以先对照 Figma 插件的目录和配置，再把团队自己的设计规范加进去。",
+              "tags": [
+                "Codex 插件"
+              ]
+            },
+            {
+              "repo": "shanraisshan/claude-code-best-practice",
+              "url": "https://github.com/shanraisshan/claude-code-best-practice",
+              "description": "",
+              "language": "HTML",
+              "total_stars": "74,430",
+              "period_stars": "4,495 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/orchestration-workflow_2eca9edd.gif",
+              "source_image": "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/orchestration-workflow/orchestration-workflow.gif",
+              "summary": "这是一份社区整理的 Claude Code 实践手册，用仓库内示例解释 Skill、子 Agent、Hooks 和 Git worktree 的分工。比如想让两个改动互不干扰，可以参照 worktree 的例子给它们各自创建工作目录，分别看差异，而不是在同一个目录里来回切分支。",
+              "tags": [
+                "工程实践"
+              ]
+            },
+            {
+              "repo": "mksglu/context-mode",
+              "url": "https://github.com/mksglu/context-mode",
+              "description": "",
+              "language": "JavaScript",
+              "total_stars": "43,229",
+              "period_stars": "4,725 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/hero-light_900d6c13.png",
+              "source_image": "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/hero-light.png",
+              "summary": "Context Mode 把长工具输出保存在本地，并让编程 Agent 按需搜索片段，而不是把整份日志都塞进对话。比如一轮测试打出几万行输出，Agent 可以只取失败用例和调用栈附近的几段，把更多上下文留给代码和修复讨论。",
+              "tags": [
+                "上下文管理"
+              ]
+            },
+            {
+              "repo": "google-gemini/gemini-skills",
+              "url": "https://github.com/google-gemini/gemini-skills",
+              "description": "",
+              "language": "Python",
+              "total_stars": "7,435",
+              "period_stars": "2,090 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Gemini Skills 把 Gemini API 和 SDK 的用法整理成编程 Agent 能按需阅读的说明。比如要做一个带图片输入的小工具，可以让 Agent 先按 Skill 核对当前 SDK 的请求格式和模型能力，再生成示例，避免套用旧接口。",
+              "tags": [
+                "API 工程"
+              ]
+            },
+            {
+              "repo": "NousResearch/hermes-agent",
+              "url": "https://github.com/NousResearch/hermes-agent",
+              "description": "",
+              "language": "Python",
+              "total_stars": "274,868",
+              "period_stars": "3,706 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Hermes Agent 是可部署在电脑或服务器的个人 Agent，能检索以往会话、记住偏好，并把重复任务整理成可复用的 Skill。比如每周五按固定格式汇总读书笔记，可以在服务器上跑定时任务，再把报告发到常用聊天入口。",
+              "tags": [
+                "个人助理"
+              ]
+            },
+            {
+              "repo": "langbot-app/LangBot",
+              "url": "https://github.com/langbot-app/LangBot",
+              "description": "",
+              "language": "Python",
+              "total_stars": "26,306",
+              "period_stars": "1,952 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/langbot-overview_db3c5c63.png",
+              "source_image": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/res/langbot-overview.png",
+              "summary": "LangBot 是把知识库、模型和工作流接入 Slack、飞书、Discord 等聊天平台的框架。比如社区新人反复问如何安装产品，管理员可以接入入门文档，让机器人在群里答复；不确定的问题仍然留给人工处理。",
+              "tags": [
+                "聊天机器人"
+              ]
+            },
+            {
+              "repo": "mattpocock/skills",
+              "url": "https://github.com/mattpocock/skills",
+              "description": "",
+              "language": "Shell",
+              "total_stars": "353,835",
+              "period_stars": "7,773 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Matt Pocock 把自己常用的 Agent Skills 整理为可独立采用的小流程，不用把整个开发过程交给一套框架。比如只有一句“让搜索更好用”时，先用访谈类 Skill 逐个确认搜索对象、结果排序和验收条件，把含糊的想法缩成能开发、能测试的需求。",
+              "tags": [
+                "需求澄清"
+              ]
+            },
+            {
+              "repo": "stablyai/orca",
+              "url": "https://github.com/stablyai/orca",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "198,821",
+              "period_stars": "19,558 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg",
+              "source_image": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+              "summary": "Orca 把 Claude Code、Codex 等工具的会话、代码差异和不同任务的工作目录集中到一个界面，并提供手机端入口。比如在外收到一个页面错误，可以从手机把任务发给已联网的执行机器，随后查看改动；家里电脑关机后还能跑不跑，取决于任务是否交给了仍在线的远程主机。",
+              "tags": [
+                "多设备开发"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "桌面与客服工具",
+          "items": [
+            {
+              "repo": "Ray-lea/Argus",
+              "url": "https://github.com/Ray-lea/Argus",
+              "description": "",
+              "language": "Rust",
+              "total_stars": "29,106",
+              "period_stars": "11,319 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/screenshot-light_37809aef.png",
+              "source_image": "https://raw.githubusercontent.com/Ray-lea/Argus/HEAD/docs/images/screenshot-light.png",
+              "summary": "Argus 是 Windows 的任务管理器替代工具，除了当前资源占用，还能回看历史，以及查找被进程占用的文件和连接。比如电脑午休时突然风扇狂转，等你回来时 CPU 已经降下去，可以回看那一段记录，查当时哪几个进程最忙。",
+              "tags": [
+                "系统监控"
+              ]
+            },
+            {
+              "repo": "Leonxlnx/cinetic",
+              "url": "https://github.com/Leonxlnx/cinetic",
+              "description": "",
+              "language": "TypeScript",
+              "total_stars": "6,837",
+              "period_stars": "4,287 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/cinetic-v3-launch_64303314.gif",
+              "source_image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+              "summary": "Cinetic 是给编程 Agent 用的动效设计 Skill，能把创意简报变成可修改的影片项目，覆盖脚本、画面动效和导出检查。比如发布一个新功能时，先给它几张产品截图和上屏文案做出预告片；如果节奏太快，直接改项目里的时序，不必重做整段视频。",
+              "tags": [
+                "动态图形"
+              ]
+            },
+            {
+              "repo": "abhinavxd/libredesk",
+              "url": "https://github.com/abhinavxd/libredesk",
+              "description": "",
+              "language": "Go",
+              "total_stars": "5,587",
+              "period_stars": "1,662 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "LibreDesk 把邮件、网站在线聊天和 WhatsApp 汇入同一个客服收件箱，可以分配负责人、加标签和查看状态。比如售后团队收到一条发错货的聊天，可以分给订单组处理，其他同事也能看到是否有人接手，不用在几个平台反复对名单。",
+              "tags": [
+                "自托管客服"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "本地模型与数据",
+          "items": [
+            {
+              "repo": "magnitudedev/magnitude",
+              "url": "https://github.com/magnitudedev/magnitude",
+              "description": "",
+              "language": "Rust",
+              "total_stars": "23,387",
+              "period_stars": "4,510 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Magnitude 是本地模型推理引擎，可以把模型的一部分放在显存，另一部分放在内存或 SSD，降低单靠显存运行的门槛。比如笔记本放不下想跑的模型，可以尝试分摊后跑本地摘要；能装下不代表跑得快，速度还取决于硬件和数据搬运。",
+              "tags": [
+                "本地推理"
+              ]
+            },
+            {
+              "repo": "shiyu-coder/Kronos",
+              "url": "https://github.com/shiyu-coder/Kronos",
+              "description": "",
+              "language": "Python",
+              "total_stars": "50,391",
+              "period_stars": "1,507 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/overview_791d0800.png",
+              "source_image": "https://raw.githubusercontent.com/shiyu-coder/Kronos/HEAD/figures/overview.png",
+              "summary": "Kronos 是针对金融 K 线训练的时间序列模型，用开盘、最高、最低、收盘和交易量等数据研究后续走势。比如研究者可以截取一段已知历史，拿模型预测与后续真实数据做滚动对照，再与简单基线比较；这不是买卖建议。",
+              "tags": [
+                "时间序列"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "https://cdn.xiaowo.live/orchestration-workflow_2eca9edd.gif",
+        "https://cdn.xiaowo.live/hero-light_900d6c13.png",
+        "https://cdn.xiaowo.live/langbot-overview_db3c5c63.png",
+        "https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg",
+        "https://cdn.xiaowo.live/screenshot-light_37809aef.png",
+        "https://cdn.xiaowo.live/cinetic-v3-launch_64303314.gif",
+        "https://cdn.xiaowo.live/overview_791d0800.png"
+      ],
+      "body": "# GitHub 一周热点 · 第 27 期\n\n## Agent 技能与协作\n\n### [openai/plugins](https://github.com/openai/plugins)\n\n- ⭐ 总 star 12,436\n- 🔥 本周 star 3,746 stars this week\n- 💻 JavaScript\n\nOpenAI 的 Codex 插件示例库，展示怎样把 Skill、外部工具和配置封装成可分发的插件。比如团队想让 Codex 按已有设计系统把 Figma 界面变成代码，可以先对照 Figma 插件的目录和配置，再把团队自己的设计规范加进去。\n\n`#Codex 插件`\n\n### [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)\n\n- ⭐ 总 star 74,430\n- 🔥 本周 star 4,495 stars this week\n- 💻 HTML\n\n![](https://cdn.xiaowo.live/orchestration-workflow_2eca9edd.gif)\n\n这是一份社区整理的 Claude Code 实践手册，用仓库内示例解释 Skill、子 Agent、Hooks 和 Git worktree 的分工。比如想让两个改动互不干扰，可以参照 worktree 的例子给它们各自创建工作目录，分别看差异，而不是在同一个目录里来回切分支。\n\n`#工程实践`\n\n### [mksglu/context-mode](https://github.com/mksglu/context-mode)\n\n- ⭐ 总 star 43,229\n- 🔥 本周 star 4,725 stars this week\n- 💻 JavaScript\n\n![](https://cdn.xiaowo.live/hero-light_900d6c13.png)\n\nContext Mode 把长工具输出保存在本地，并让编程 Agent 按需搜索片段，而不是把整份日志都塞进对话。比如一轮测试打出几万行输出，Agent 可以只取失败用例和调用栈附近的几段，把更多上下文留给代码和修复讨论。\n\n`#上下文管理`\n\n### [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills)\n\n- ⭐ 总 star 7,435\n- 🔥 本周 star 2,090 stars this week\n- 💻 Python\n\nGemini Skills 把 Gemini API 和 SDK 的用法整理成编程 Agent 能按需阅读的说明。比如要做一个带图片输入的小工具，可以让 Agent 先按 Skill 核对当前 SDK 的请求格式和模型能力，再生成示例，避免套用旧接口。\n\n`#API 工程`\n\n### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)\n\n- ⭐ 总 star 274,868\n- 🔥 本周 star 3,706 stars this week\n- 💻 Python\n\nHermes Agent 是可部署在电脑或服务器的个人 Agent，能检索以往会话、记住偏好，并把重复任务整理成可复用的 Skill。比如每周五按固定格式汇总读书笔记，可以在服务器上跑定时任务，再把报告发到常用聊天入口。\n\n`#个人助理`\n\n### [langbot-app/LangBot](https://github.com/langbot-app/LangBot)\n\n- ⭐ 总 star 26,306\n- 🔥 本周 star 1,952 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/langbot-overview_db3c5c63.png)\n\nLangBot 是把知识库、模型和工作流接入 Slack、飞书、Discord 等聊天平台的框架。比如社区新人反复问如何安装产品，管理员可以接入入门文档，让机器人在群里答复；不确定的问题仍然留给人工处理。\n\n`#聊天机器人`\n\n### [mattpocock/skills](https://github.com/mattpocock/skills)\n\n- ⭐ 总 star 353,835\n- 🔥 本周 star 7,773 stars this week\n- 💻 Shell\n\nMatt Pocock 把自己常用的 Agent Skills 整理为可独立采用的小流程，不用把整个开发过程交给一套框架。比如只有一句“让搜索更好用”时，先用访谈类 Skill 逐个确认搜索对象、结果排序和验收条件，把含糊的想法缩成能开发、能测试的需求。\n\n`#需求澄清`\n\n### [stablyai/orca](https://github.com/stablyai/orca)\n\n- ⭐ 总 star 198,821\n- 🔥 本周 star 19,558 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/readme-hero_cb85b1d4.jpg)\n\nOrca 把 Claude Code、Codex 等工具的会话、代码差异和不同任务的工作目录集中到一个界面，并提供手机端入口。比如在外收到一个页面错误，可以从手机把任务发给已联网的执行机器，随后查看改动；家里电脑关机后还能跑不跑，取决于任务是否交给了仍在线的远程主机。\n\n`#多设备开发`\n\n## 桌面与客服工具\n\n### [Ray-lea/Argus](https://github.com/Ray-lea/Argus)\n\n- ⭐ 总 star 29,106\n- 🔥 本周 star 11,319 stars this week\n- 💻 Rust\n\n![](https://cdn.xiaowo.live/screenshot-light_37809aef.png)\n\nArgus 是 Windows 的任务管理器替代工具，除了当前资源占用，还能回看历史，以及查找被进程占用的文件和连接。比如电脑午休时突然风扇狂转，等你回来时 CPU 已经降下去，可以回看那一段记录，查当时哪几个进程最忙。\n\n`#系统监控`\n\n### [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic)\n\n- ⭐ 总 star 6,837\n- 🔥 本周 star 4,287 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/cinetic-v3-launch_64303314.gif)\n\nCinetic 是给编程 Agent 用的动效设计 Skill，能把创意简报变成可修改的影片项目，覆盖脚本、画面动效和导出检查。比如发布一个新功能时，先给它几张产品截图和上屏文案做出预告片；如果节奏太快，直接改项目里的时序，不必重做整段视频。\n\n`#动态图形`\n\n### [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk)\n\n- ⭐ 总 star 5,587\n- 🔥 本周 star 1,662 stars this week\n- 💻 Go\n\nLibreDesk 把邮件、网站在线聊天和 WhatsApp 汇入同一个客服收件箱，可以分配负责人、加标签和查看状态。比如售后团队收到一条发错货的聊天，可以分给订单组处理，其他同事也能看到是否有人接手，不用在几个平台反复对名单。\n\n`#自托管客服`\n\n## 本地模型与数据\n\n### [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)\n\n- ⭐ 总 star 23,387\n- 🔥 本周 star 4,510 stars this week\n- 💻 Rust\n\nMagnitude 是本地模型推理引擎，可以把模型的一部分放在显存，另一部分放在内存或 SSD，降低单靠显存运行的门槛。比如笔记本放不下想跑的模型，可以尝试分摊后跑本地摘要；能装下不代表跑得快，速度还取决于硬件和数据搬运。\n\n`#本地推理`\n\n### [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos)\n\n- ⭐ 总 star 50,391\n- 🔥 本周 star 1,507 stars this week\n- 💻 Python\n\n![](https://cdn.xiaowo.live/overview_791d0800.png)\n\nKronos 是针对金融 K 线训练的时间序列模型，用开盘、最高、最低、收盘和交易量等数据研究后续走势。比如研究者可以截取一段已知历史，拿模型预测与后续真实数据做滚动对照，再与简单基线比较；这不是买卖建议。\n\n`#时间序列`\n",
+      "word_count": 1328,
+      "reading_time": 5
+    },
     {
       "id": "2026-12-14",
       "slug": "2026-12-14",
