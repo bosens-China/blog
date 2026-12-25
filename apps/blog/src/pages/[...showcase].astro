@@ -1,0 +1,28 @@
+---
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { buildToc } from '@/utils/markdown/toc';
+
+export function getStaticPaths() {
+  // 仅本地开发环境暴露语法展示页，生产构建返回空数组，不产出任何文件
+  return import.meta.env.DEV
+    ? [{ params: { showcase: '__markdown-showcase' } }]
+    : [];
+}
+
+const showcasePath = fileURLToPath(
+  new URL('../../docs/markdown-syntax.md', import.meta.url),
+);
+const content = readFileSync(showcasePath, 'utf-8').replace(/^#\s+.+\n+/, '');
+---
+
+<ArticleLayout
+  title="Markdown 扩展语法实时预览"
+  description="本地开发环境专用的全量 Markdown 扩展语法样式与交互验收页"
+  kind="文章"
+  meta={[{ text: '开发预览' }, { text: '全量 Markdown 语法验收' }]}
+  content={content}
+  toc={buildToc(content, { topLevel: 2 })}
+  adjacent={{}}
+/>
