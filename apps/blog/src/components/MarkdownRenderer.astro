@@ -3,19 +3,35 @@ import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 // @ts-ignore
 import taskLists from 'markdown-it-task-lists';
+import { footnote } from '@mdit/plugin-footnote';
 import { katex } from '@mdit/plugin-katex';
 import { fromHighlighter } from '@shikijs/markdown-it';
+import {
+  transformerMetaHighlight,
+  transformerNotationDiff,
+  transformerNotationHighlight,
+} from '@shikijs/transformers';
 import 'katex/dist/katex.min.css';
 import { getHighlighter } from '@/utils/highlighter';
 import { generateResponsiveImageAttrs } from '@/utils/image';
+import { alertPlugin } from '@/utils/markdown/alert';
+import { bookmarkPlugin } from '@/utils/markdown/bookmark';
+import { codeTabsPlugin } from '@/utils/markdown/codeTabs';
+import { galleryPlugin } from '@/utils/markdown/gallery';
+import {
+  enhanceHtmlImages,
+  resolveImageCaption,
+} from '@/utils/markdown/imageHtml';
 import { mediaPlugin } from '@/utils/markdown/media';
 import { stepsPlugin } from '@/utils/markdown/steps';
 import { copiedLinkPlugin } from '@/utils/markdown/copiedLink';
 import { katexOptions, markdownOptions } from '@/utils/markdown/options';
-import { getLanguageLabel, isPlainTextLang } from '@/utils/markdown/codeLang';
+import { isPlainTextLang } from '@/utils/markdown/codeLang';
+import { parseCodeFenceMeta } from '@/utils/markdown/codeMeta';
 import { renderDemo } from '@/utils/markdown/demo';
 import { renderCodePreview } from '@/utils/markdown/codePreview';
 import CodePreviewScript from '@/components/article/CodePreviewScript.astro';
+import CodeTabsScript from '@/components/article/CodeTabsScript.astro';
 import DiagramScript from '@/components/article/DiagramScript.astro';
 import zoomInIcon from '@/icons/zoom-in.svg?raw';
 import zoomOutIcon from '@/icons/zoom-out.svg?raw';
@@ -45,16 +61,6 @@ md.renderer.rules.table_open = (tokens, idx, options, _env, self) =>
   `<div class="overflow-x-auto" tabindex="0" role="region" aria-label="表格">${self.renderToken(tokens, idx, options)}`;
 md.renderer.rules.table_close = (tokens, idx, options, _env, self) =>
   `${self.renderToken(tokens, idx, options)}</div>`;
-
-// 仅当作者填写了有意义的描述时才展示图注，避免把内部文件名（如 overview.png / repo__0.png）暴露给读者
-const meaninglessAltPattern = /^(?:image|img|pic|picture|photo|untitled)$/i;
-const resolveImageCaption = (alt: string): string => {
-  const trimmedAlt = alt.trim();
-  if (trimmedAlt && !meaninglessAltPattern.test(trimmedAlt)) {
-    return trimmedAlt;
-  }
-  return '';
-};
 
 // --- Image 渲染规则 ---
 md.renderer.rules.image = (tokens, idx, options, _env, self) => {
@@ -136,8 +142,12 @@ md.use(anchor, {
   }),
 });
 
+md.use(alertPlugin);
+md.use(footnote);
 md.use(mediaPlugin);
+md.use(bookmarkPlugin);
 md.use(stepsPlugin);
+md.use(galleryPlugin);
 
 md.use(taskLists, {
   label: true,
@@ -153,31 +163,50 @@ md.use(
       dark: 'github-dark',
     },
     defaultColor: false,
+    transformers: [
+      transformerMetaHighlight(),
+      transformerNotationHighlight(),
+      transformerNotationDiff(),
+    ],
   }),
 );
 
-// 3.1 拦截并增强 Fence 渲染 (添加复制代码和语言标记)
-// 保存 Shiki 注入的渲染函数
+// 3.1 拦截并增强 Fence 渲染（文件名、行高亮、Diff、复制与换行按钮）
 const shikiFence = md.renderer.rules.fence!;
+
+const buildCodeActions = (lang: string, wrapped: boolean) => `
+  <button type="button" class="code-btn wrap-btn" aria-pressed="${wrapped}" aria-label="自动换行" title="${wrapped ? '取消自动换行' : '自动换行'}">
+    <span class="icon-no-wrap" aria-hidden="true">${noWrapIcon}</span>
+    <span class="icon-wrap" aria-hidden="true">${wrapIcon}</span>
+  </button>
+  <button type="button" class="code-btn copy-btn" data-track="code_copy" data-track-lang="${md.utils.escapeHtml(lang || 'text')}" aria-label="复制代码" title="复制代码">
+    <span class="copy-icon" aria-hidden="true">${copyIcon}</span>
+  </button>
+`;
+
+const renderTabCode: typeof shikiFence = (tokens, idx, options, env, self) => {
+  const token = tokens[idx];
+  if (!token) return '';
+  const lang = parseCodeFenceMeta(token.info).lang.toLowerCase();
+  if (lang && !loadedLanguages.has(lang)) {
+    return `<pre><code>${md.utils.escapeHtml(token.content)}</code></pre>`;
+  }
+  return shikiFence(tokens, idx, options, env, self);
+};
+
+md.use(codeTabsPlugin, {
+  renderCode: renderTabCode,
+  renderActions: buildCodeActions,
+});
 
 md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
   if (!token) return '';
 
-  // 获取语言 (取第一个单词)
-  const lang = token.info?.trim().split(/\s+/)[0] || '';
-
-  // 包装 HTML：标题栏与代码区同色无分隔，左侧语言名，右侧换行与复制
+  const fenceMeta = parseCodeFenceMeta(token.info);
+  const { lang, displayLabel, langBadge } = fenceMeta;
   const wrapped = isPlainTextLang(lang);
-  const codeActions = `
-    <button type="button" class="code-btn wrap-btn" aria-pressed="${wrapped}" aria-label="自动换行" title="${wrapped ? '取消自动换行' : '自动换行'}">
-      <span class="icon-no-wrap" aria-hidden="true">${noWrapIcon}</span>
-      <span class="icon-wrap" aria-hidden="true">${wrapIcon}</span>
-    </button>
-    <button type="button" class="code-btn copy-btn" data-track="code_copy" data-track-lang="${md.utils.escapeHtml(lang || 'text')}" aria-label="复制代码" title="复制代码">
-      <span class="copy-icon" aria-hidden="true">${copyIcon}</span>
-    </button>
-  `;
+  const codeActions = buildCodeActions(lang, wrapped);
   if (lang === 'mermaid') {
     env.hasDiagrams = true;
     const previewHtml = `<div class="overflow-auto max-h-[min(70vh,600px)]" data-diagram-viewport tabindex="0" aria-label="Mermaid 图表，可拖动或滚动查看"><div class="mermaid p-4" data-original="${encodeURIComponent(token.content.trim())}" data-scale="1">${md.utils.escapeHtml(token.content)}</div></div>`;
@@ -208,39 +237,36 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
     env.hasDemos = true;
     return demoHtml;
   }
-  const codeHtml = `
-    <div class="code-container not-prose${wrapped ? ' is-wrapped' : ''}">
-      <div class="code-header">
-        <span class="code-lang">${md.utils.escapeHtml(getLanguageLabel(lang))}</span>
-        <div class="code-actions">
-          ${codeActions}
-        </div>
-      </div>
-      ${html}
+  const badgeHtml = langBadge
+    ? `<span class="code-lang-badge">${md.utils.escapeHtml(langBadge)}</span>`
+    : '';
+  return `<div class="code-container not-prose${wrapped ? ' is-wrapped' : ''}">
+    <div class="code-header">
+      <span class="code-lang"><span class="code-lang-text">${md.utils.escapeHtml(displayLabel)}</span>${badgeHtml}</span>
+      <div class="code-actions">${codeActions}</div>
     </div>
-  `;
-  return codeHtml;
+    ${html}
+  </div>`;
 };
 
-// 4. 渲染 Markdown
-// 预处理代码块语言：如果 Shiki 不支持该语言，降级为 text，防止报错
-// 仅匹配行首的围栏（允许最多 3 个缩进空格），避免误伤正文/行内出现的反引号；
-// 同时支持 ``` 与 ~~~，并保留原始的缩进与围栏字符
+// 4. 渲染 Markdown（未知语言降级为 text，保留围栏与后续 meta 参数如 title="..." / {2}）
 let processedContent = content.replace(
   /^(\s{0,3})(```|~~~)([a-zA-Z0-9_\-]+)/gm,
   (_match, indent, fence, p1) => {
     const lang = p1.toLowerCase();
-    if (lang === 'mermaid') return `${indent}${fence}mermaid`;
-    // 检查语言是否已加载
-    if (loadedLanguages.has(lang)) {
+    if (lang === 'mermaid' || loadedLanguages.has(lang)) {
       return `${indent}${fence}${lang}`;
     }
-    // 如果不支持，降级为 text（无高亮）
     return `${indent}${fence}text`;
   },
 );
 
-const renderEnv = { hasDemos: false, hasDiagrams: false, hasSteps: false };
+const renderEnv = {
+  hasDemos: false,
+  hasDiagrams: false,
+  hasSteps: false,
+  hasCodeTabs: false,
+};
 let html = md.render(processedContent, renderEnv);
 
 // markdown-it-task-lists 会用随机数生成 task-item-<rand> 的 id/for，仅改写属性里的编号以保证构建产物 100% 确定性
@@ -262,70 +288,7 @@ if (afterFirstHeadingHtml) {
 }
 
 // 5. 后处理：修复 HTML 标签形式的图片 (<img src="...">)
-// 正则替换部分保持不变，逻辑是通用的
-html = html.replace(
-  /<img\s+([^>]*?)src=["']([^"']+)["']([^>]*?)>/gi,
-  (match, beforeSrc, src, afterSrc) => {
-    if (match.includes('data-gallery-src=')) return match;
-
-    const rawAlt = /\balt\s*=\s*(["'])(.*?)\1/i.exec(match)?.[2] || '';
-    const resolvedAlt = resolveImageCaption(md.utils.unescapeAll(rawAlt));
-    const caption = md.utils.escapeHtml(resolvedAlt);
-    const safeSrc = md.utils.escapeHtml(md.utils.unescapeAll(src));
-    const captionHtml = caption
-      ? `<span class="article-image-caption">${caption}</span>`
-      : '';
-    const wrapImage = (image: string) =>
-      `<span class="article-image block my-8">${image}${captionHtml}</span>`;
-
-    if (match.includes('srcset=')) return wrapImage(match);
-
-    const {
-      src: newSrc,
-      srcset,
-      webpSrcset,
-      sizes,
-    } = generateResponsiveImageAttrs(src, 768, 'fit');
-
-    const isError = src === '/error.svg';
-
-    const loadingAttr = match.includes('loading=') ? '' : ' loading="lazy"';
-    const classAttr = match.includes('class=')
-      ? ''
-      : ' class="max-w-full h-auto rounded-lg"';
-
-    let finalBeforeSrc = beforeSrc.replace(/\balt\s*=\s*(["']).*?\1/gi, '');
-    let finalAfterSrc = afterSrc.replace(/\balt\s*=\s*(["']).*?\1/gi, '');
-
-    if (isError) {
-      // 移除原有的 title 声明 (如果有)
-      finalBeforeSrc = finalBeforeSrc.replace(/\btitle=["'][^"']*["']/gi, '');
-      finalAfterSrc = finalAfterSrc.replace(/\btitle=["'][^"']*["']/gi, '');
-
-      // 统一注入
-      finalBeforeSrc += ' alt="图片加载失败" title="图片加载失败" ';
-
-      return `<img ${finalBeforeSrc} src="${src}" ${finalAfterSrc} ${loadingAttr} ${classAttr}>`;
-    }
-
-    finalBeforeSrc += ` alt="${caption}"`;
-
-    // 如果不是错误图片且没有 srcset，补充 gallery 属性并包装题注
-    if (!srcset) {
-      return wrapImage(
-        `<img ${finalBeforeSrc} src="${safeSrc}" data-gallery-src="${safeSrc}" ${finalAfterSrc} ${loadingAttr} ${classAttr}>`,
-      );
-    }
-
-    return wrapImage(`
-      <picture>
-        <source srcset="${webpSrcset}" sizes="${sizes}" type="image/webp">
-        <source srcset="${srcset}" sizes="${sizes}" type="image/jpeg">
-        <img ${finalBeforeSrc} src="${newSrc}" srcset="${srcset}" sizes="${sizes}" data-gallery-src="${safeSrc}" ${finalAfterSrc} ${loadingAttr} ${classAttr}>
-      </picture>
-    `);
-  },
-);
+html = enhanceHtmlImages(html, md);
 ---
 
 <div
@@ -337,6 +300,7 @@ html = html.replace(
 </div>
 <AudioPlayerScript />
 {(renderEnv.hasDemos || renderEnv.hasDiagrams) && <CodePreviewScript />}
+{renderEnv.hasCodeTabs && <CodeTabsScript />}
 {renderEnv.hasDemos && <DemoScript />}
 {renderEnv.hasDiagrams && <DiagramScript />}
 {renderEnv.hasSteps && <ImageStepsScript />}
@@ -361,9 +325,11 @@ html = html.replace(
 
     if (!btn || !container) return;
 
-    // 找到对应的代码块文本
+    // 找到对应的代码块文本（多标签模式下优先复制当前激活的面板）
     const codeContainer = btn.closest('.code-container');
-    const pre = codeContainer?.querySelector('pre');
+    const pre =
+      codeContainer?.querySelector('[data-code-tab-panel]:not([hidden]) pre') ??
+      codeContainer?.querySelector('pre');
     const code = pre?.textContent; // 隐藏的演示代码标签也需要保留完整源码
 
     if (code) {

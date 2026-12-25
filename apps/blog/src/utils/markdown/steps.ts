@@ -55,7 +55,7 @@ export function stepsPlugin(md: MarkdownIt): void {
     env.hasSteps = true;
 
     const frames = images
-      .map((image, stepIndex) => {
+      .map((image) => {
         const original = image.attrGet('src') ?? '';
         const { src, srcset, webpSrcset, sizes } =
           generateResponsiveImageAttrs(original);
@@ -69,24 +69,24 @@ export function stepsPlugin(md: MarkdownIt): void {
           ? `<source srcset="${escape(webpSrcset ?? '')}" sizes="${escape(sizes ?? '')}" type="image/webp"><source srcset="${escape(srcset)}" sizes="${escape(sizes ?? '')}" type="image/jpeg">`
           : '';
         return `<figure data-steps-frame class="m-0 min-w-0 col-start-1 row-start-1">
-        <figcaption class="flex items-center justify-between gap-3 min-h-6 px-4 sm:px-4.5 leading-6">
-          <span class="min-w-0 text-base sm:text-lg font-semibold text-base-text break-words" data-steps-caption>${alt}</span>
-          <span data-steps-position aria-hidden="true" class="shrink-0 text-xs font-normal text-base-text-light tabular-nums">${stepIndex + 1} / ${images.length}</span>
-        </figcaption>
         <button type="button" data-steps-next disabled aria-label="图解图片" class="block w-full aspect-video p-0 border-0 bg-transparent cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]">
           <picture class="block w-full h-full">${sources}<img src="${escape(src)}" data-gallery-src="${escape(original)}" alt="${alt}" title="${escape(image.attrGet('title') ?? '')}" loading="lazy" decoding="async" draggable="false" class="block w-full h-full m-0 object-contain rounded-none"></picture>
         </button>
+        ${alt ? `<figcaption class="px-4 py-2.5 text-sm text-center text-base-text-light border-t border-base-border/50" data-steps-caption>${alt}</figcaption>` : ''}
       </figure>`;
       })
       .join('\n');
 
     const buttonClass =
-      'inline-flex items-center gap-1.5 min-h-11 px-3 rounded-md border-0 bg-transparent text-sm text-base-text-light cursor-pointer hover:bg-base-hover hover:text-base-text disabled:opacity-35 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-base-text-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
-    return `<section data-image-steps role="region" aria-label="${title || '分步图解'}" class="not-prose my-7 pt-4 overflow-hidden rounded-lg border border-base-border bg-base-bg text-base-text">
-      ${title ? `<div class="px-4 sm:px-4.5 pb-2 text-xs sm:text-[0.8125rem] leading-5 text-base-text-light break-words">${title}</div>` : ''}
+      'inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-md border-0 bg-transparent text-xs sm:text-sm text-base-text-light cursor-pointer hover:bg-base-hover hover:text-base-text disabled:opacity-35 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-base-text-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+    return `<section data-image-steps role="region" aria-label="${title || '分步图解'}" class="not-prose my-7 overflow-hidden rounded-lg border border-base-border bg-base-bg text-base-text">
+      <div class="flex items-center justify-between gap-3 h-10 box-border px-4 bg-[var(--shiki-bg)] border-b border-base-border/65" data-pagefind-ignore>
+        <span class="min-w-0 truncate text-[0.8125rem] text-base-text">${title || '分步图解'}</span>
+        <span data-steps-position aria-hidden="true" class="shrink-0 font-mono text-xs text-base-text-light tabular-nums">1 / ${images.length}</span>
+      </div>
       <div data-steps-stage>${frames}</div>
       <span data-steps-progress role="status" aria-live="polite" aria-atomic="true" class="sr-only"></span>
-      <div data-steps-controls hidden class="items-center justify-between gap-2 px-2 sm:px-2.5 pb-2" data-pagefind-ignore>
+      <div data-steps-controls hidden class="items-center justify-between gap-2 px-2.5 py-1.5 bg-[var(--shiki-bg)] border-t border-base-border/65" data-pagefind-ignore>
         <button type="button" data-steps-prev class="${buttonClass}" disabled><span class="i-carbon-chevron-left w-4 h-4" aria-hidden="true"></span>上一步</button>
         <button type="button" data-steps-next class="${buttonClass}">下一步<span class="i-carbon-chevron-right w-4 h-4" aria-hidden="true"></span></button>
       </div>

@@ -1,0 +1,336 @@
+/* Markdown 扩展组件统一样式（对齐 DESIGN.md 极简黑白灰 + 克制语义色） */
+
+/* --- 1. GitHub Alerts 提示框 --- */
+.md-alert {
+  --alert-accent: var(--c-detail-link);
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.125rem;
+  border-left: 3px solid var(--alert-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: color-mix(in srgb, var(--alert-accent) 4.5%, var(--c-bg));
+  color: var(--c-text);
+}
+
+.md-alert-note {
+  --alert-accent: var(--c-detail-link);
+}
+
+.md-alert-tip {
+  --alert-accent: #1a7f37;
+}
+
+.md-alert-important {
+  --alert-accent: #6e40c9;
+}
+
+.md-alert-warning {
+  --alert-accent: #9a6700;
+}
+
+.md-alert-caution {
+  --alert-accent: #cf222e;
+}
+
+html.dark .md-alert-tip {
+  --alert-accent: #3fb950;
+}
+
+html.dark .md-alert-important {
+  --alert-accent: #a371f7;
+}
+
+html.dark .md-alert-warning {
+  --alert-accent: #d29922;
+}
+
+html.dark .md-alert-caution {
+  --alert-accent: #f85149;
+}
+
+.md-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.4rem !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--alert-accent);
+}
+
+.md-alert > :nth-child(2) {
+  margin-top: 0;
+}
+
+.md-alert > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- 2. 代码块行高亮与 Diff 对比（Shiki transformers） --- */
+.code-container pre code {
+  display: block;
+  width: 100%;
+  min-width: fit-content;
+}
+
+.code-container .shiki .line {
+  display: inline-block;
+  width: calc(100% + 2.25rem);
+  margin: 0 -1.125rem;
+  padding: 0 1.125rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .code-container .shiki .line {
+    width: calc(100% + 2rem);
+    margin: 0 -1rem;
+    padding: 0 1rem;
+  }
+}
+
+.code-container .shiki .line.highlighted {
+  background-color: color-mix(in srgb, var(--c-detail-link) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--c-detail-link);
+}
+
+.code-container .shiki .line.diff.add {
+  background-color: color-mix(in srgb, #1a7f37 11%, transparent);
+  box-shadow: inset 2px 0 0 #1a7f37;
+}
+
+.code-container .shiki .line.diff.remove {
+  background-color: color-mix(in srgb, #cf222e 11%, transparent);
+  box-shadow: inset 2px 0 0 #cf222e;
+  opacity: 0.78;
+}
+
+html.dark .code-container .shiki .line.diff.add {
+  background-color: color-mix(in srgb, #3fb950 14%, transparent);
+  box-shadow: inset 2px 0 0 #3fb950;
+}
+
+html.dark .code-container .shiki .line.diff.remove {
+  background-color: color-mix(in srgb, #f85149 14%, transparent);
+  box-shadow: inset 2px 0 0 #f85149;
+}
+
+.code-container .shiki .line.diff::before {
+  display: inline-block;
+  width: 1em;
+  margin-left: -0.75em;
+  margin-right: 0.25em;
+  user-select: none;
+  font-weight: 600;
+}
+
+.code-container .shiki .line.diff.add::before {
+  content: '+';
+  color: #1a7f37;
+}
+
+.code-container .shiki .line.diff.remove::before {
+  content: '-';
+  color: #cf222e;
+}
+
+html.dark .code-container .shiki .line.diff.add::before {
+  color: #3fb950;
+}
+
+html.dark .code-container .shiki .line.diff.remove::before {
+  color: #f85149;
+}
+
+/* --- 3. 多标签代码块（Code Tabs） --- */
+.code-tabs-header {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-border) 65%, transparent);
+}
+
+.code-tabs-list {
+  display: flex;
+  align-items: stretch;
+  gap: 0.125rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.code-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.code-tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.625rem;
+  border: none;
+  background: transparent;
+  color: var(--c-text-light);
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.code-tab-btn:hover {
+  color: var(--c-text);
+}
+
+.code-tab-btn.is-active {
+  color: var(--c-text);
+  font-weight: 500;
+}
+
+.code-tab-btn.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--c-detail-link);
+}
+
+.code-tabs-panels pre {
+  padding-top: 0.75rem;
+}
+
+/* --- 4. 脚注（Footnotes） --- */
+.footnote-ref {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.footnote-ref a {
+  padding: 0 0.15em;
+  color: var(--c-detail-link);
+  text-decoration: none;
+  scroll-margin-top: 5rem;
+}
+
+.footnotes-sep {
+  margin: 2.5rem 0 1.25rem;
+  border: 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.footnotes {
+  font-size: 0.875rem;
+  color: var(--c-text-light);
+}
+
+.footnotes-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.footnote-item {
+  scroll-margin-top: 5rem;
+}
+
+.footnote-item p {
+  margin: 0.35rem 0;
+}
+
+.footnote-backref {
+  margin-left: 0.35rem;
+  font-family: var(--font-sans);
+  text-decoration: none !important;
+  color: var(--c-detail-link);
+}
+
+/* --- 5. 并排图片画廊（::: gallery） --- */
+.md-gallery .article-image-zoom {
+  width: 100%;
+}
+
+.md-gallery-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--c-border) 60%, transparent);
+  background-color: var(--shiki-bg);
+  cursor: zoom-in;
+}
+
+/* --- 6. 极简书签卡片（[标题](url "card")） --- */
+.md-bookmark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.5rem;
+  background-color: var(--c-bg);
+  text-decoration: none !important;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.md-bookmark:hover {
+  border-color: color-mix(in srgb, var(--c-text-light) 55%, var(--c-border));
+  background-color: color-mix(in srgb, var(--c-fill-subtle) 50%, var(--c-bg));
+}
+
+.md-bookmark-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.md-bookmark-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-bookmark-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--c-text-light);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.md-bookmark-meta {
+  font-size: 0.75rem;
+  color: var(--c-text-light);
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-bookmark-arrow {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--c-text-light);
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+
+.md-bookmark:hover .md-bookmark-arrow {
+  color: var(--c-detail-link);
+  transform: translate(1px, -1px);
+}

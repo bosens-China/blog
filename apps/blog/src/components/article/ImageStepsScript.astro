@@ -15,6 +15,9 @@
         const progress = root.querySelector<HTMLElement>(
           '[data-steps-progress]',
         );
+        const positionEl = root.querySelector<HTMLElement>(
+          '[data-steps-position]',
+        );
         const previous =
           root.querySelector<HTMLButtonElement>('[data-steps-prev]');
         const next = root.querySelector<HTMLButtonElement>(
@@ -52,7 +55,9 @@
           const image = frames[current]?.querySelector('img');
           previous.disabled = onlyFrame;
           next.disabled = onlyFrame;
-          progress.textContent = `${current + 1} / ${frames.length}`;
+          const stepText = `${current + 1} / ${frames.length}`;
+          if (positionEl) positionEl.textContent = stepText;
+          progress.textContent = stepText;
           progress.setAttribute(
             'aria-label',
             `第 ${current + 1} 步，共 ${frames.length} 步${image?.alt ? `：${image.alt}` : ''}`,

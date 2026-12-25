@@ -21,7 +21,7 @@ export function renderCodePreview(
   return `
     <section class="code-container not-prose" data-demo>
       <div class="code-header" data-pagefind-ignore>
-        <span class="code-lang">${md.utils.escapeHtml(title)}</span>
+        <span class="code-lang"><span class="code-lang-text">${md.utils.escapeHtml(title)}</span></span>
         <div class="code-actions">
           <span class="grid">
             <span data-demo-code-actions class="invisible [grid-area:1/1]" inert><span class="code-actions">${codeActions}</span></span>

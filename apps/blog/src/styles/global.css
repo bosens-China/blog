@@ -1,6 +1,7 @@
 @import './vars.css';
 @import './base.css';
 @import './code.css';
+@import './markdown.css';
 
 :root {
   --ai-panel-width: clamp(22rem, 28vw, 26rem);

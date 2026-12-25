@@ -45,25 +45,40 @@ html.dark .shiki span {
 
 .code-container {
   position: relative;
-  margin: 1.75em 0;
+  margin: 1.75rem 0;
   border-radius: 0.5rem;
   overflow: hidden;
   background-color: var(--shiki-bg);
   border: 1px solid var(--c-border);
 }
 
+/* 预览型容器（Mermaid / TSX 交互演示）统一使用与代码块一致的顶栏底色和细底边，画布区保持正文背景色 */
 .code-container[data-demo] {
   background-color: var(--c-bg);
 }
 
-/* 标题栏与代码区同色、无分隔线，保持整体感 */
+.code-container[data-demo] .code-header {
+  background-color: var(--shiki-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-border) 65%, transparent);
+}
+
+.code-container[data-demo] [data-demo-panel='code'] {
+  background-color: var(--shiki-bg);
+}
+
+.code-container[data-demo] [data-demo-panel='code'] pre {
+  padding-top: 0.75rem;
+}
+
+/* 标题栏与代码区同色、统一 40px 高度，保持各类容器一致 */
 .code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.375rem 0.5rem 0.375rem 1.125rem;
+  box-sizing: border-box;
+  height: 2.5rem;
+  padding: 0 0.5rem 0 1.125rem;
 }
 
 @media (max-width: 767px) {
@@ -73,15 +88,29 @@ html.dark .shiki span {
 }
 
 .code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--c-code-inline-text);
   font-size: 0.8125rem;
   line-height: 1.5;
   user-select: none;
+}
+
+.code-lang-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-lang-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--c-text-light);
+  opacity: 0.8;
 }
 
 .code-actions {

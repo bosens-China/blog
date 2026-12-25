@@ -1,0 +1,57 @@
+<script>
+  function activateTab(group: Element, targetIndex: string) {
+    const tabs = group.querySelectorAll<HTMLButtonElement>('[data-code-tab]');
+    const panels = group.querySelectorAll<HTMLElement>('[data-code-tab-panel]');
+    let activeLang = '';
+    tabs.forEach((tab) => {
+      const active = tab.dataset.codeTab === targetIndex;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      tab.classList.toggle('is-active', active);
+      if (active) activeLang = tab.dataset.codeLang || 'text';
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.codeTabPanel !== targetIndex;
+    });
+    const copyBtn = group.querySelector<HTMLButtonElement>('.copy-btn');
+    if (copyBtn && activeLang) {
+      copyBtn.dataset.trackLang = activeLang;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const tab = event.target.closest<HTMLButtonElement>('[data-code-tab]');
+    const group = tab?.closest('[data-code-tabs]');
+    if (!tab || !group || !tab.dataset.codeTab) return;
+    activateTab(group, tab.dataset.codeTab);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const tab = event.target.closest<HTMLButtonElement>('[data-code-tab]');
+    const group = tab?.closest('[data-code-tabs]');
+    if (!tab || !group) return;
+
+    const tabs = [
+      ...group.querySelectorAll<HTMLButtonElement>('[data-code-tab]'),
+    ];
+    const current = tabs.indexOf(tab);
+    if (current === -1) return;
+
+    let next = -1;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft')
+      next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+
+    if (next === -1) return;
+    event.preventDefault();
+    const nextTab = tabs[next];
+    if (nextTab?.dataset.codeTab) {
+      activateTab(group, nextTab.dataset.codeTab);
+      nextTab.focus();
+    }
+  });
+</script>

@@ -28,14 +28,14 @@ function fileNameOf(url: string): string {
 }
 
 function renderVideo(src: string, caption: string): string {
-  return `<figure class="not-prose my-8">
+  return `<figure class="not-prose my-7">
   <video controls preload="metadata" playsinline src="${src}" class="block w-full aspect-video rounded-lg border border-base-border bg-black object-contain"></video>
   ${caption ? `<figcaption class="mt-2 text-center text-sm text-base-text-light">${caption}</figcaption>` : ''}
 </figure>`;
 }
 
 function renderAudio(src: string, title: string): string {
-  return `<figure class="not-prose my-8 flex items-center gap-3 sm:gap-4 rounded-lg border border-base-border px-3 sm:px-4 py-3" data-audio-player>
+  return `<figure class="not-prose my-7 flex items-center gap-3 sm:gap-4 rounded-lg border border-base-border px-3 sm:px-4 py-3" data-audio-player>
   <audio preload="metadata" src="${src}"></audio>
   <button type="button" data-audio-toggle aria-label="播放" class="shrink-0 w-9 h-9 rounded-full border border-[var(--c-diagram-border)] bg-[var(--c-diagram-fill)] flex-center text-[var(--c-detail-link)] hover:opacity-85 transition-opacity cursor-pointer">
     <span data-audio-icon class="i-carbon-play-filled-alt w-4 h-4"></span>
