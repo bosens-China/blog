@@ -4,8 +4,6 @@
 
 面向技术探索与生活随笔的极简个人博客，基于 GitHub Issues 写作并自动构建部署。
 
-在线访问：[https://blog.xiaowo.live](https://blog.xiaowo.live)
-
 ## 核心特性
 
 - **GitHub Issues 驱动**：直接在 GitHub Issues 写作与管理分类，自动完成图床转存、SEO 摘要与专栏聚类。
