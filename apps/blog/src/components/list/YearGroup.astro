@@ -5,16 +5,21 @@ interface Props {
   /** 年份或时间分组标题（如 '2026' 或 '2026 年 9 月'） */
   year?: string | undefined;
   title?: string | undefined;
+  /** 可选锚点 ID，用于页面内年份快捷跳转 */
+  id?: string | undefined;
   /** 是否启用 50/50 左右双列排版（参考 Philipp Schmid 风格） */
   split?: boolean | undefined;
 }
 
-const { year, title = year ?? '', split = true } = Astro.props;
+const { year, title = year ?? '', id, split = true } = Astro.props;
 ---
 
 {
   split ? (
-    <section class="py-8 first:pt-0 border-b border-base-border/40 last:border-b-0 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12">
+    <section
+      id={id}
+      class="py-8 first:pt-0 border-b border-base-border/40 last:border-b-0 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12"
+    >
       <div>
         <h2 class="text-base sm:text-lg font-medium text-base-text-light tabular-nums lg:sticky lg:top-24">
           {title}
@@ -27,7 +32,10 @@ const { year, title = year ?? '', split = true } = Astro.props;
       </div>
     </section>
   ) : (
-    <section class="py-6 first:pt-0 border-b border-base-border/40 last:border-b-0">
+    <section
+      id={id}
+      class="py-6 first:pt-0 border-b border-base-border/40 last:border-b-0"
+    >
       <h2 class="text-sm font-medium text-base-text-light tabular-nums mb-3">
         {title}
       </h2>

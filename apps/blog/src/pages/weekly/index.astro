@@ -6,11 +6,7 @@ import YearGroup from '@/components/list/YearGroup.astro';
 import { formatDate } from '@/utils/date';
 import { groupByMonth } from '@/utils/group';
 import { routes } from '@/utils/routes';
-import {
-  getWeeklyIssueNumber,
-  getWeeklySummary,
-  weeklyIssues,
-} from '@/utils/weekly';
+import { getWeeklyListItem, weeklyIssues } from '@/utils/weekly';
 ---
 
 <Layout
@@ -42,13 +38,21 @@ import {
         groupByMonth(weeklyIssues, (issue) => issue.pub_date).map((group) => (
           <YearGroup title={group.title}>
             {group.items.map((issue) => {
-              const number = getWeeklyIssueNumber(issue);
+              const item = getWeeklyListItem(issue);
               return (
                 <SummaryRow
                   href={routes.weekly(issue.slug)}
-                  title={number ? `第 ${number} 期` : issue.title}
-                  description={getWeeklySummary(issue)}
-                  meta={[{ text: formatDate(issue.pub_date) }]}
+                  prefix={item.prefix}
+                  title={item.title}
+                  description={item.description}
+                  meta={[
+                    { text: formatDate(issue.pub_date) },
+                    {
+                      text: item.projectCount
+                        ? `收录 ${item.projectCount} 个项目`
+                        : '',
+                    },
+                  ]}
                 />
               );
             })}

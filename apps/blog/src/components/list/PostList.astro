@@ -13,9 +13,11 @@ interface Props {
   showCategory?: boolean;
   /** 是否启用 50/50 左右双列分栏（分类详情等嵌入场景传 false） */
   split?: boolean | undefined;
+  /** 年份区块的锚点前缀（如 'year' 生成 id="year-2026"） */
+  anchorPrefix?: string | undefined;
 }
 
-const { posts, showCategory = true, split = true } = Astro.props;
+const { posts, showCategory = true, split = true, anchorPrefix } = Astro.props;
 
 const metaOf = (post: Post) => {
   const category = showCategory ? getPostCategory(post) : undefined;
@@ -31,7 +33,13 @@ const metaOf = (post: Post) => {
 
 {
   groupByYear(posts, (post) => post.created_at).map((group) => (
-    <YearGroup year={group.year} split={split}>
+    <YearGroup
+      year={group.year}
+      id={
+        anchorPrefix && group.year ? `${anchorPrefix}-${group.year}` : undefined
+      }
+      split={split}
+    >
       {group.items.map((post) => (
         <PostRow
           href={routes.article(post.number)}

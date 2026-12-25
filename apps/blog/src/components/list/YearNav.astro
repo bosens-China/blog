@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** 年份列表（按页面展示顺序传入） */
+  years: string[];
+  /** 锚点前缀，默认 'year'（对应 id="year-2026"） */
+  prefix?: string;
+}
+
+const { years, prefix = 'year' } = Astro.props;
+const validYears = years.filter(Boolean);
+---
+
+{
+  validYears.length > 1 && (
+    <nav
+      aria-label="按年份快速跳转"
+      class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums"
+      data-pagefind-ignore
+    >
+      {validYears.map((year) => (
+        <a href={`#${prefix}-${year}`} class="py-0.5 link-muted">
+          {year}
+        </a>
+      ))}
+    </nav>
+  )
+}

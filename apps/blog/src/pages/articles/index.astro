@@ -2,12 +2,20 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/common/PageHeader.astro';
 import PostList from '@/components/list/PostList.astro';
+import YearNav from '@/components/list/YearNav.astro';
 import { sortedPosts } from '@/utils/data';
+import { groupByYear } from '@/utils/group';
+
+const years = groupByYear(sortedPosts, (post) => post.created_at).map(
+  (group) => group.year,
+);
 ---
 
 <Layout title="文章" description="全部文章归档，记录技术探索与生活思考。">
   <div class="w-full">
-    <PageHeader title="文章" subtitle={`共 ${sortedPosts.length} 篇`} />
-    <PostList posts={sortedPosts} />
+    <PageHeader title="文章" subtitle={`共 ${sortedPosts.length} 篇`}>
+      <YearNav years={years} />
+    </PageHeader>
+    <PostList posts={sortedPosts} anchorPrefix="year" />
   </div>
 </Layout>

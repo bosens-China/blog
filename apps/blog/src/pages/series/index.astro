@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/common/PageHeader.astro';
 import SummaryRow from '@/components/list/SummaryRow.astro';
 import YearGroup from '@/components/list/YearGroup.astro';
+import YearNav from '@/components/list/YearNav.astro';
 import { formatDate } from '@/utils/date';
 import { groupByYear } from '@/utils/group';
 import { routes } from '@/utils/routes';
@@ -12,6 +13,8 @@ const totalPosts = seriesList.reduce(
   (sum, series) => sum + series.posts.length,
   0,
 );
+const yearGroups = groupByYear(seriesList, (series) => series.latestDate);
+const years = yearGroups.map((group) => group.year);
 ---
 
 <Layout title="专栏" description="按主题整理的系列文章，适合系统地读一个主题。">
@@ -19,12 +22,17 @@ const totalPosts = seriesList.reduce(
     <PageHeader
       title="专栏"
       subtitle={`${seriesList.length} 个专栏 · 共 ${totalPosts} 篇文章`}
-    />
+    >
+      <YearNav years={years} />
+    </PageHeader>
 
     {
-      seriesList.length > 0 ? (
-        groupByYear(seriesList, (series) => series.latestDate).map((group) => (
-          <YearGroup year={group.year}>
+      yearGroups.length > 0 ? (
+        yearGroups.map((group) => (
+          <YearGroup
+            year={group.year}
+            id={group.year ? `year-${group.year}` : undefined}
+          >
             {group.items.map((series) => (
               <SummaryRow
                 href={routes.series(series.id)}

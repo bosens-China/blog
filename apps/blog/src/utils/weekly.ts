@@ -73,11 +73,6 @@ export function getWeeklyProjectCount(issue: WeeklyIssue): number {
   return 0;
 }
 
-export function getWeeklyCategoryCount(issue: WeeklyIssue): number {
-  if (typeof issue.category_count === 'number') return issue.category_count;
-  return issue.categories?.length ?? 0;
-}
-
 /** 期数；早期数据缺少 issue 字段时从标题「第 N 期」中解析 */
 export function getWeeklyIssueNumber(issue: WeeklyIssue): number | undefined {
   if (typeof issue.issue === 'number') return issue.issue;
@@ -85,26 +80,80 @@ export function getWeeklyIssueNumber(issue: WeeklyIssue): number | undefined {
   return match ? Number(match[1]) : undefined;
 }
 
-/** 列表摘要：前 3 个项目名 + 项目总数与方向数，结构化数据缺失时退回原始描述 */
-export function getWeeklySummary(issue: WeeklyIssue): string {
-  const highlights = getWeeklyHighlights(issue);
-  if (highlights.length === 0) return issue.description;
+/** 过滤掉过于宽泛的兜底分类名，避免作为主标题失去区分度 */
+const GENERIC_CATEGORY_RE = /^(?:其他项目|其他|综合|未分类)$/;
 
+/** 当期具有区分度的中文主题方向名 */
+export function getWeeklyThemes(issue: WeeklyIssue, limit = 3): string[] {
+  return (issue.categories ?? [])
+    .map((category) => category.name.trim())
+    .filter((name) => name && !GENERIC_CATEGORY_RE.test(name))
+    .slice(0, limit);
+}
+
+/** 当期列表展示信息：用期号前缀 + 主题方向提升扫视效率，项目名放入摘要行 */
+export function getWeeklyListItem(issue: WeeklyIssue): {
+  prefix: string | undefined;
+  title: string;
+  description: string;
+  projectCount: number;
+} {
+  const number = getWeeklyIssueNumber(issue);
+  const prefix = number ? `No.${String(number).padStart(2, '0')}` : undefined;
   const projectCount = getWeeklyProjectCount(issue);
-  const categoryCount = getWeeklyCategoryCount(issue);
-  const names = highlights.join(' · ');
-  const total =
-    projectCount > highlights.length ? ` 等 ${projectCount} 个项目` : '';
-  const scope = categoryCount > 1 ? `，涵盖 ${categoryCount} 个方向` : '';
-  return `${names}${total}${scope}`;
+  const themes = getWeeklyThemes(issue, 3);
+  const repos = getWeeklyHighlights(issue, 8);
+
+  if (themes.length > 0) {
+    return {
+      prefix,
+      title: themes.join(' · '),
+      description: repos.slice(0, 5).join(' · ') || issue.description,
+      projectCount,
+    };
+  }
+
+  if (repos.length > 0) {
+    return {
+      prefix,
+      title: repos.slice(0, 3).join(' · '),
+      description: repos.slice(3, 8).join(' · '),
+      projectCount,
+    };
+  }
+
+  const fallbackTitle = issue.title
+    .replace(/\s*[·\-—]\s*第\s*\d+\s*期$/, '')
+    .trim();
+  const isBareIssueTitle = /^第\s*\d+\s*期$/.test(fallbackTitle);
+  return {
+    prefix: isBareIssueTitle ? undefined : prefix,
+    title: fallbackTitle || (number ? `第 ${number} 期` : issue.title),
+    description: issue.description,
+    projectCount,
+  };
+}
+
+/** 首页紧凑标题：期号 + 前 2 个核心方向（缺失时退回代表仓库或原标题） */
+export function getWeeklyCompactTitle(issue: WeeklyIssue): string {
+  const number = getWeeklyIssueNumber(issue);
+  const label = number ? `第 ${number} 期` : issue.title;
+  const themes = getWeeklyThemes(issue, 2);
+  if (themes.length > 0) return `${label} · ${themes.join('、')}`;
+
+  const repos = getWeeklyHighlights(issue, 2);
+  if (repos.length > 0) return `${label} · ${repos.join('、')}`;
+
+  return label;
 }
 
 /** 当期前 N 个项目的仓库名（去掉 owner），用于列表摘要 */
 export function getWeeklyHighlights(issue: WeeklyIssue, limit = 3): string[] {
   return (issue.categories ?? [])
     .flatMap((category) => category.items)
-    .slice(0, limit)
-    .map((item) => item.repo.split('/').at(-1) ?? item.repo);
+    .map((item) => item.repo.split('/').filter(Boolean).at(-1) ?? '')
+    .filter(Boolean)
+    .slice(0, limit);
 }
 
 /** 周刊正文自带一级标题，详情页已单独渲染标题，这里去掉避免重复 */
