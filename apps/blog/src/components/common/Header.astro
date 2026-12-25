@@ -1,5 +1,5 @@
 ---
-import Search from '@/components/Search';
+import Search from '@/components/Search.astro';
 import { navItems, isNavActive } from '@/utils/nav';
 
 const { pathname } = Astro.url;
@@ -52,29 +52,7 @@ const { pathname } = Astro.url;
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-2.5">
-        {
-          import.meta.env.DEV ? (
-            <button
-              type="button"
-              aria-label="搜索（开发环境仅展示入口）"
-              title="开发环境仅展示搜索入口"
-              class="h-8.5 px-2 sm:px-2.5 flex items-center gap-2 rounded-lg text-xs text-base-text-light hover:text-base-text hover:bg-base-fill/50 transition-colors cursor-pointer"
-            >
-              <span
-                class="i-carbon-search w-4 h-4 shrink-0"
-                aria-hidden="true"
-              />
-              <span
-                class="hidden sm:inline-flex font-mono text-[11px] opacity-70 whitespace-nowrap"
-                data-search-shortcut
-              >
-                Ctrl K
-              </span>
-            </button>
-          ) : (
-            <Search client:only="react" />
-          )
-        }
+        <Search />
         <button
           id="mobile-menu-toggle"
           type="button"
@@ -202,18 +180,5 @@ const { pathname } = Astro.url;
     };
   }
 
-  function initShortcut() {
-    const shortcut = document.querySelector('[data-search-shortcut]');
-    if (!shortcut) return;
-    shortcut.textContent = /Mac|iPod|iPhone|iPad/i.test(navigator.userAgent)
-      ? '⌘ K'
-      : 'Ctrl K';
-  }
-
-  function setup() {
-    initShortcut();
-    initMobileMenu();
-  }
-
-  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:page-load', initMobileMenu);
 </script>

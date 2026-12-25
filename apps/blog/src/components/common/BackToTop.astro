@@ -31,7 +31,7 @@ const { container = 'article', stacked = false } = Astro.props;
   .back-to-top.is-visible {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translateY(calc(var(--footer-lift, 0px) * -1));
   }
 
   .back-to-top.is-eligible:not(.is-visible) {
@@ -44,11 +44,14 @@ const { container = 'article', stacked = false } = Astro.props;
 <script>
   const CONTENT_OVERFLOW = 300;
   const SCROLL_OFFSET = 400;
+  const MOBILE_BREAKPOINT = 768;
+  const SCROLL_DIRECTION_DELTA = 8;
 
   let cleanup: (() => void) | null = null;
 
   function initBackToTop() {
     cleanup?.();
+    cleanup = null;
 
     const button = document.querySelector<HTMLButtonElement>('.back-to-top');
     if (!button) return;
@@ -57,6 +60,9 @@ const { container = 'article', stacked = false } = Astro.props;
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
+
+    let lastScrollY = window.scrollY;
+    let mobileRevealed = false;
 
     const getContainer = () =>
       document.querySelector<HTMLElement>(containerSelector);
@@ -76,6 +82,24 @@ const { container = 'article', stacked = false } = Astro.props;
       button.tabIndex = visible ? 0 : -1;
     };
 
+    /** 页脚进入视口时顺滑上移，避免在桌面与移动端遮挡页脚右侧主题切换按钮 */
+    const updateFooterLift = () => {
+      const footer = document.querySelector<HTMLElement>('footer');
+      if (!footer) {
+        button.style.removeProperty('--footer-lift');
+        return;
+      }
+      const overlap = window.innerHeight - footer.getBoundingClientRect().top;
+      const lift = overlap > 0 ? Math.ceil(overlap) : 0;
+      button.style.setProperty('--footer-lift', `${lift}px`);
+    };
+
+    const isAtBottom = () => {
+      const { scrollTop, scrollHeight, clientHeight } =
+        document.documentElement;
+      return scrollTop + clientHeight >= scrollHeight - 24;
+    };
+
     const update = () => {
       const eligible = isEligible();
       button.classList.toggle('is-eligible', eligible);
@@ -87,7 +111,32 @@ const { container = 'article', stacked = false } = Astro.props;
       }
 
       button.hidden = false;
-      setVisible(window.scrollY > getScrollThreshold());
+      updateFooterLift();
+
+      const currentY = window.scrollY;
+      const pastThreshold = currentY > getScrollThreshold();
+      const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+
+      if (!isMobile) {
+        setVisible(pastThreshold);
+        lastScrollY = currentY;
+        return;
+      }
+
+      // 移动端向下沉浸阅读时自动收起，向上回拉或滑到底部时再浮现，避免压住正文与代码块
+      // 仅在累计位移跨越阈值或触达边界时重置锚点，避免高刷屏慢滑无法触发
+      const delta = currentY - lastScrollY;
+      if (!pastThreshold) {
+        mobileRevealed = false;
+        lastScrollY = currentY;
+      } else if (isAtBottom() || delta < -SCROLL_DIRECTION_DELTA) {
+        mobileRevealed = true;
+        lastScrollY = currentY;
+      } else if (delta > SCROLL_DIRECTION_DELTA) {
+        mobileRevealed = false;
+        lastScrollY = currentY;
+      }
+      setVisible(pastThreshold && mobileRevealed);
     };
 
     const scrollToTop = () => {
@@ -111,6 +160,7 @@ const { container = 'article', stacked = false } = Astro.props;
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       button.hidden = true;
+      button.style.removeProperty('--footer-lift');
       button.classList.remove('is-visible', 'is-eligible');
       setVisible(false);
     };

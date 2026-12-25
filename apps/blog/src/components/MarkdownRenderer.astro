@@ -46,22 +46,14 @@ md.renderer.rules.table_open = (tokens, idx, options, _env, self) =>
 md.renderer.rules.table_close = (tokens, idx, options, _env, self) =>
   `${self.renderToken(tokens, idx, options)}</div>`;
 
-// 提取图片说明：优先使用有意义的描述（Markdown 的 ![xxxx]() 或 img 的 alt），否则回退到 src 最后一个 / 后的文件名（并剔除末尾哈希）
+// 仅当作者填写了有意义的描述时才展示图注，避免把内部文件名（如 overview.png / repo__0.png）暴露给读者
 const meaninglessAltPattern = /^(?:image|img|pic|picture|photo|untitled)$/i;
-const resolveImageCaption = (alt: string, src: string): string => {
+const resolveImageCaption = (alt: string): string => {
   const trimmedAlt = alt.trim();
   if (trimmedAlt && !meaninglessAltPattern.test(trimmedAlt)) {
     return trimmedAlt;
   }
-  const cleanPath = src.split(/[?#]/)[0] || '';
-  const rawFileName = cleanPath.split('/').filter(Boolean).pop() || '';
-  let decoded = rawFileName;
-  try {
-    decoded = decodeURIComponent(rawFileName);
-  } catch {
-    decoded = rawFileName;
-  }
-  return decoded.replace(/_[0-9a-f]{8}(\.[a-z0-9]+)$/i, '$1');
+  return '';
 };
 
 // --- Image 渲染规则 ---
@@ -87,7 +79,7 @@ md.renderer.rules.image = (tokens, idx, options, _env, self) => {
       alt = '图片加载失败';
       title = '图片加载失败';
     } else {
-      alt = resolveImageCaption(alt, src);
+      alt = resolveImageCaption(alt);
     }
 
     // 文章内的图片通常不需要裁剪，保持 fit 模式即可
@@ -103,13 +95,16 @@ md.renderer.rules.image = (tokens, idx, options, _env, self) => {
     const safeAlt = md.utils.escapeHtml(alt);
     const safeTitle = md.utils.escapeHtml(title);
     const safeSrc = md.utils.escapeHtml(src);
+    const figcaptionHtml = safeAlt
+      ? `<figcaption class="article-image-caption">${safeAlt}</figcaption>`
+      : '';
 
     if (isError) {
       return `<img src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" loading="lazy">`;
     }
 
     if (!srcset) {
-      return `<figure class="article-image my-8"><img src="${safeSrc}" data-gallery-src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" loading="lazy"><figcaption class="article-image-caption">${safeAlt}</figcaption></figure>`;
+      return `<figure class="article-image my-8"><img src="${safeSrc}" data-gallery-src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" loading="lazy">${figcaptionHtml}</figure>`;
     }
 
     // 增加了 class 样式，确保图片在文章中居中且不溢出
@@ -120,7 +115,7 @@ md.renderer.rules.image = (tokens, idx, options, _env, self) => {
           <source srcset="${srcset}" sizes="${sizes}" type="image/jpeg">
           <img src="${newSrc}" srcset="${srcset}" sizes="${sizes}" data-gallery-src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" loading="lazy" class="max-w-full h-auto rounded-lg">
         </picture>
-        <figcaption class="article-image-caption">${safeAlt}</figcaption>
+        ${figcaptionHtml}
       </figure>
     `;
   }
@@ -136,6 +131,8 @@ md.use(anchor, {
     placement: 'before',
     symbol: '#',
     class: 'anchor-link',
+    // 防止 Pagefind 将标题锚点符号 # 索引进章节标题和摘要
+    renderAttrs: () => ({ 'data-pagefind-ignore': '' }),
   }),
 });
 
@@ -194,11 +191,19 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
       `<pre><code>${md.utils.escapeHtml(token.content)}</code></pre>`,
       codeActions,
       zoomActions,
+      String(idx),
     );
   }
 
   const html = shikiFence(tokens, idx, options, env, self);
-  const demoHtml = renderDemo(md, token.info, token.content, html, codeActions);
+  const demoHtml = renderDemo(
+    md,
+    token.info,
+    token.content,
+    html,
+    codeActions,
+    String(idx),
+  );
   if (demoHtml) {
     env.hasDemos = true;
     return demoHtml;
@@ -238,6 +243,20 @@ let processedContent = content.replace(
 const renderEnv = { hasDemos: false, hasDiagrams: false, hasSteps: false };
 let html = md.render(processedContent, renderEnv);
 
+// markdown-it-task-lists 会用随机数生成 task-item-<rand> 的 id/for，仅改写属性里的编号以保证构建产物 100% 确定性
+const taskItemIdMap = new Map<string, string>();
+html = html.replace(
+  /(\b(?:id|for)=["'])(task-item--?\d+)(["'])/g,
+  (_match, prefix: string, rawId: string, suffix: string) => {
+    let stableId = taskItemIdMap.get(rawId);
+    if (!stableId) {
+      stableId = `task-item-${taskItemIdMap.size + 1}`;
+      taskItemIdMap.set(rawId, stableId);
+    }
+    return `${prefix}${stableId}${suffix}`;
+  },
+);
+
 if (afterFirstHeadingHtml) {
   html = html.replace('</h1>', `</h1>${afterFirstHeadingHtml}`);
 }
@@ -250,14 +269,14 @@ html = html.replace(
     if (match.includes('data-gallery-src=')) return match;
 
     const rawAlt = /\balt\s*=\s*(["'])(.*?)\1/i.exec(match)?.[2] || '';
-    const resolvedAlt = resolveImageCaption(
-      md.utils.unescapeAll(rawAlt),
-      md.utils.unescapeAll(src),
-    );
+    const resolvedAlt = resolveImageCaption(md.utils.unescapeAll(rawAlt));
     const caption = md.utils.escapeHtml(resolvedAlt);
     const safeSrc = md.utils.escapeHtml(md.utils.unescapeAll(src));
+    const captionHtml = caption
+      ? `<span class="article-image-caption">${caption}</span>`
+      : '';
     const wrapImage = (image: string) =>
-      `<span class="article-image block my-8">${image}<span class="article-image-caption">${caption}</span></span>`;
+      `<span class="article-image block my-8">${image}${captionHtml}</span>`;
 
     if (match.includes('srcset=')) return wrapImage(match);
 

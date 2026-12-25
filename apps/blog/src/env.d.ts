@@ -7,14 +7,15 @@ interface LitePulseTracker {
 interface Window {
   getTheme: () => string;
   applyTheme: (theme: string) => void;
+  __platformScriptBound?: boolean;
   litepulse?: LitePulseTracker;
   tracker?: LitePulseTracker;
   pagefind?: {
-    options: (options: any) => Promise<void>;
+    options: (options: unknown) => Promise<void>;
     search: (term: string) => Promise<{
       results: {
         id: string;
-        data: () => Promise<any>;
+        data: () => Promise<unknown>;
         score: number;
       }[];
     }>;

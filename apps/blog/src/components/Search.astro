@@ -1,0 +1,124 @@
+---
+/**
+ * 站内搜索组件（纯原生 Astro + Pagefind，零 React 依赖）
+ * - 入口按钮与弹窗直接随 HTML 输出，首屏 0ms 渲染，消除 client:only 导致的首次打开延迟与布局抖动
+ * - 读取 Pagefind sub_results 锚点并在同页/跨页跳转后精准定位并标亮对应句子
+ */
+---
+
+<button
+  type="button"
+  data-search-trigger
+  data-track="search_open"
+  class="h-8.5 px-2 sm:px-2.5 flex items-center gap-2 rounded-lg text-xs text-base-text-light hover:text-base-text hover:bg-base-fill/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-text-light cursor-pointer"
+  aria-label="搜索"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  title="搜索（Ctrl K）"
+>
+  <span class="i-carbon-search w-4 h-4 shrink-0" aria-hidden="true"></span>
+  <span
+    class="hidden sm:inline-flex font-mono text-[11px] opacity-70 whitespace-nowrap"
+    data-search-shortcut
+  >
+    Ctrl K
+  </span>
+</button>
+
+<dialog
+  data-search-dialog
+  aria-labelledby="search-dialog-title"
+  aria-modal="true"
+  class="fixed inset-0 z-[100] m-0 h-full w-full max-h-none max-w-none border-0 bg-black/40 p-0 backdrop-blur-sm dark:bg-black/60"
+>
+  <h2 id="search-dialog-title" class="sr-only">搜索文章</h2>
+  <div
+    class="mx-auto mt-20 w-[calc(100%-2rem)] max-w-2xl bg-base-bg border border-base-border rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh] animate-zoom-in motion-reduce:animate-none md:mt-[15vh]"
+  >
+    <div class="flex items-center gap-2 px-4 border-b border-base-border">
+      <div class="i-carbon-search w-5 h-5 text-muted mr-1 shrink-0"></div>
+      <input
+        type="text"
+        data-search-input
+        aria-label="搜索文章、专栏、周刊"
+        autocomplete="off"
+        spellcheck="false"
+        class="flex-1 min-w-0 h-14 bg-transparent outline-none text-base sm:text-lg text-base-text placeholder:text-muted"
+        placeholder="搜索文章、专栏、周刊……"
+      />
+      <div
+        data-search-loading
+        hidden
+        class="i-carbon-circle-dash w-5 h-5 animate-spin text-muted shrink-0"
+        aria-hidden="true"
+      >
+      </div>
+      <button
+        type="button"
+        data-search-clear
+        hidden
+        aria-label="清空搜索词"
+        class="h-7 w-7 flex items-center justify-center rounded-md text-muted hover:text-base-text hover:bg-base-fill transition-colors cursor-pointer shrink-0"
+      >
+        <span class="i-carbon-close w-4 h-4" aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        data-search-close
+        aria-label="关闭搜索"
+        class="sm:hidden px-2 py-1 rounded-md text-sm text-base-text-light hover:text-base-text hover:bg-base-fill transition-colors cursor-pointer shrink-0"
+      >
+        取消
+      </button>
+    </div>
+
+    <div data-search-body class="overflow-y-auto p-2">
+      <div class="text-center py-10 text-muted text-sm">
+        输入关键词搜索文章、专栏、周刊或分类
+      </div>
+    </div>
+
+    <div
+      class="hidden sm:flex px-4 py-2 border-t border-base-border bg-base-fill justify-between items-center text-xs text-muted"
+    >
+      <div class="flex gap-4">
+        <span class="flex items-center gap-1">
+          <kbd
+            class="font-mono bg-base-bg border border-base-border px-1 rounded"
+          >
+            ↵
+          </kbd>
+          选定
+        </span>
+        <span class="flex items-center gap-1">
+          <kbd
+            class="font-mono bg-base-bg border border-base-border px-1 rounded"
+          >
+            ↓
+          </kbd>
+          <kbd
+            class="font-mono bg-base-bg border border-base-border px-1 rounded"
+          >
+            ↑
+          </kbd>
+          导航
+        </span>
+        <span class="flex items-center gap-1">
+          <kbd
+            class="font-mono bg-base-bg border border-base-border px-1 rounded"
+          >
+            esc
+          </kbd>
+          关闭
+        </span>
+      </div>
+      <div class="opacity-50">Pagefind</div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initSearch } from '@/utils/searchController';
+
+  document.addEventListener('astro:page-load', initSearch);
+</script>

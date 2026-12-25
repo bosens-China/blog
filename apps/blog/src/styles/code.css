@@ -109,6 +109,13 @@ html.dark .shiki span {
     background-color 0.15s;
 }
 
+@media (max-width: 639px) {
+  .code-btn {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
 .code-btn svg {
   display: block;
   width: 1rem;
