@@ -25,23 +25,10 @@ def compress_static_image(
 
     try:
         with Image.open(BytesIO(data)) as image:
-            if getattr(image, "is_animated", False):
-                durations = []
-                loop = image.info.get("loop", 1)
-                for index in range(getattr(image, "n_frames", 1)):
-                    image.seek(index)
-                    image.load()
-                    durations.append(image.info.get("duration", 0))
-                image.seek(0)
-                output = BytesIO()
-                image.save(
-                    output, format="WEBP", save_all=True, duration=durations, loop=loop, quality=quality, method=6
-                )
-                compressed_data = output.getvalue()
-            elif image.format == "GIF":
+            # 动图转 WebP 耗时长且对录屏类 GIF 体积收益极低，直接跳过重编码
+            if getattr(image, "is_animated", False) or image.format == "GIF":
                 return None
-            else:
-                compressed_data = _compress_static_webp(image, max_dimension=max_dimension, quality=quality)
+            compressed_data = _compress_static_webp(image, max_dimension=max_dimension, quality=quality)
     except (OSError, ValueError, KeyError, RuntimeError, EOFError, UnidentifiedImageError):
         return None
 

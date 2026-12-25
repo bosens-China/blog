@@ -3,11 +3,13 @@ import hashlib
 import logging
 import os
 from dataclasses import dataclass
+from io import BytesIO
 from typing import Any
 from urllib.parse import urlparse
 
 import boto3
 import httpx
+from boto3.s3.transfer import TransferConfig
 from botocore.config import Config
 from configs.storage import storage_settings
 from services.image_upload.image_compressor import compress_static_image, should_keep_animated_source_url
@@ -17,6 +19,13 @@ from utils.dogecloud_storage import get_doge_token
 from utils.media_utils import is_github_asset, is_media_url
 
 logger = logging.getLogger(__name__)
+
+IMAGE_MULTIPART_CONCURRENCY = 4
+IMAGE_TRANSFER_CONFIG = TransferConfig(
+    multipart_threshold=5 * 1024 * 1024,
+    multipart_chunksize=5 * 1024 * 1024,
+    max_concurrency=IMAGE_MULTIPART_CONCURRENCY,
+)
 
 
 @dataclass
@@ -95,7 +104,7 @@ class DogeImageUploader:
                 signature_version="s3v4",
                 connect_timeout=storage_settings.IMAGE_UPLOAD_CONNECT_TIMEOUT_SECONDS,
                 read_timeout=storage_settings.IMAGE_UPLOAD_READ_TIMEOUT_SECONDS,
-                max_pool_connections=max_connections,
+                max_pool_connections=max_connections * IMAGE_MULTIPART_CONCURRENCY,
                 retries={"mode": "standard", "total_max_attempts": storage_settings.IMAGE_UPLOAD_MAX_ATTEMPTS},
                 tcp_keepalive=True,
                 request_checksum_calculation="when_required",
@@ -190,14 +199,15 @@ class DogeImageUploader:
         filename: str,
         content_type: str,
     ) -> str:
-        """通过 S3 兼容接口上传图片。"""
+        """通过 S3 兼容接口上传图片（>= 5 MB 自动启用多连接分片上传，降低跨国单流超时风险）。"""
         try:
             await asyncio.to_thread(
-                context.s3_client.put_object,
-                Bucket=context.s3_bucket,
-                Key=filename,
-                Body=image_data,
-                ContentType=content_type,
+                context.s3_client.upload_fileobj,
+                BytesIO(image_data),
+                context.s3_bucket,
+                filename,
+                ExtraArgs={"ContentType": content_type},
+                Config=IMAGE_TRANSFER_CONFIG,
             )
         except Exception as error:
             logger.error("上传失败: %s", error)

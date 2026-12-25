@@ -95,6 +95,9 @@ async def process_media(contents: list[str], uploader: "DogeImageUploader") -> d
                 uploader.media_urls.add(url)
             else:
                 uploader.media_urls.discard(url)
+        elif image_cache.get_failure_count(url) >= storage_settings.IMAGE_MAX_FAILURE_RETRIES:
+            logger.warning("跳过已达失败上限的音视频，保留原链接: %s", url)
+            final_urls[url] = url
         else:
             pending.append(url)
     uploaded = await uploader.upload_media_urls(pending)

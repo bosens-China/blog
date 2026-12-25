@@ -56,13 +56,15 @@ async def generate_columns_node(state: OverallState) -> dict[str, Any]:
     final_columns = registry.existing_columns({article.id for article in articles})
     article_map = {article.id: article for article in articles}
     assigned = {article_id for column in final_columns for article_id in column.article_ids}
-    unassigned = [article for article in articles if article.id not in assigned]
+    unassigned = sorted((article for article in articles if article.id not in assigned), key=lambda a: a.id)
 
     if settings.BLOG_CORE_LLM_API_KEY and unassigned:
         result = await _cluster_titles(unassigned, final_columns, article_map, settings)
         if result is not None:
             new_skeletons = _apply_suggestions(result, final_columns, {article.id for article in unassigned})
             final_columns.extend(await _enrich_columns(new_skeletons, articles, settings))
+            if settings.LLM_CACHE_ENABLED and (result.existing_updates or result.new_columns):
+                _cache_settled_cluster_state(articles, final_columns, article_map)
         else:
             logger.warning("专栏生成不可用，沿用 %s 个历史专栏", len(final_columns))
     elif not settings.BLOG_CORE_LLM_API_KEY:
@@ -81,6 +83,18 @@ async def generate_columns_node(state: OverallState) -> dict[str, Any]:
             article.series = article_to_series[article.id]
 
     return {"columns": final_columns}
+
+
+def _cache_settled_cluster_state(
+    articles: list[Article], columns: list[Column], article_map: dict[int, Article]
+) -> None:
+    """本轮产生专栏变更后，为剩余未归组文章写入空建议缓存，防止后续每次 CI 反复触发多轮聚类雪崩。"""
+    assigned = {article_id for column in columns for article_id in column.article_ids}
+    remaining = sorted((article for article in articles if article.id not in assigned), key=lambda a: a.id)
+    if not remaining:
+        return
+    post_cache_key = _build_cluster_cache_key(remaining, columns, article_map)
+    llm_cache.set(post_cache_key, SkeletonResult(existing_updates=[], new_columns=[]).model_dump())
 
 
 def _apply_suggestions(result: SkeletonResult, columns: list[Column], unassigned_ids: set[int]) -> list[ColumnSkeleton]:
@@ -120,21 +134,40 @@ def _apply_suggestions(result: SkeletonResult, columns: list[Column], unassigned
     return new_columns
 
 
+def _format_cluster_inputs(
+    articles: list[Article], columns: list[Column], article_map: dict[int, Article]
+) -> tuple[str, str]:
+    """按固定顺序格式化聚类输入，确保缓存键完全确定。"""
+    sorted_articles = sorted(articles, key=lambda article: article.id)
+    titles_text = "\n".join(f"{article.id}: {article.title}" for article in sorted_articles)
+    sorted_columns = sorted(columns, key=lambda column: column.id)
+    existing_hint = (
+        "\n".join(
+            f"- id: {column.id}, name: {column.name}, 文章: "
+            + "；".join(f"{article_id}: {article_map[article_id].title}" for article_id in sorted(column.article_ids))
+            for column in sorted_columns
+        )
+        or "（无）"
+    )
+    return existing_hint, titles_text
+
+
+def _cluster_cache_key(existing_hint: str, titles_text: str) -> str:
+    return generate_cache_key("columns_incremental", str(COLUMN_SKELETON_PROMPT.messages), existing_hint, titles_text)
+
+
+def _build_cluster_cache_key(articles: list[Article], columns: list[Column], article_map: dict[int, Article]) -> str:
+    existing_hint, titles_text = _format_cluster_inputs(articles, columns, article_map)
+    return _cluster_cache_key(existing_hint, titles_text)
+
+
 async def _cluster_titles(
     articles: list[Article], columns: list[Column], article_map: dict[int, Article], settings: Any
 ) -> SkeletonResult | None:
     """向 LLM 请求未归组文章的增量建议。"""
-    titles_text = "\n".join(f"{article.id}: {article.title}" for article in articles)
-    existing_hint = (
-        "\n".join(
-            f"- id: {column.id}, name: {column.name}, 文章: "
-            + "；".join(f"{article_id}: {article_map[article_id].title}" for article_id in column.article_ids)
-            for column in columns
-        )
-        or "（无）"
-    )
+    existing_hint, titles_text = _format_cluster_inputs(articles, columns, article_map)
     prompt = COLUMN_SKELETON_PROMPT
-    cache_key = generate_cache_key("columns_incremental", str(prompt.messages), existing_hint, titles_text)
+    cache_key = _cluster_cache_key(existing_hint, titles_text)
 
     if settings.LLM_CACHE_ENABLED:
         cached_data = llm_cache.get(cache_key)

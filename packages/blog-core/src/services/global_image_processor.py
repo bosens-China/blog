@@ -83,6 +83,7 @@ class GlobalImageProcessor:
         content: str,
         *,
         use_error_placeholder: bool = True,
+        retry_failed_images: bool = True,
     ) -> tuple[str, list[str]]:
         """
         处理一段独立 Markdown 中的图片及音视频链接，返回的列表仅包含图片。
@@ -103,7 +104,10 @@ class GlobalImageProcessor:
             return content, urls
 
         unique_urls = set(urls)
-        urls_to_upload, final_url_map = self._filter_urls_to_upload(unique_urls)
+        urls_to_upload, final_url_map = self._filter_urls_to_upload(
+            unique_urls,
+            retry_failed_images=retry_failed_images,
+        )
         logger.info(f"独立 Markdown 检测到 {len(unique_urls)} 个唯一图片链接，需要上传 {len(urls_to_upload)} 个")
 
         await self._upload_urls(urls_to_upload, final_url_map)
@@ -187,10 +191,12 @@ class GlobalImageProcessor:
                 final_url_map[url] = cached
                 continue
 
-            # 检查失败次数
-            if not retry_failed_images and image_cache.get_failure_count(url) > 0:
-                logger.warning(f"跳过已失败的图片，保留原始地址: {url}")
-                # 周刊内容保留原始图片地址，避免失败重试阻塞后续构建。
+            # 检查失败次数：周刊模式首次失败即跳过；常规模式达到熔断阈值后不再反复重试死链
+            failure_count = image_cache.get_failure_count(url)
+            if (not retry_failed_images and failure_count > 0) or (
+                failure_count >= storage_settings.IMAGE_MAX_FAILURE_RETRIES
+            ):
+                logger.warning(f"跳过已达失败上限的图片（已失败 {failure_count} 次）: {url}")
                 final_url_map[url] = self.error_url
                 continue
 
@@ -207,7 +213,8 @@ class GlobalImageProcessor:
             final_url_map[original_url] = final_url
             if final_url == self.error_url:
                 image_cache.mark_failure(original_url)
-            elif final_url != original_url:
+            else:
+                # 包括转存成功（新 URL）和超限动图主动保留原链（final_url == original_url），避免每次 CI 重复下载
                 image_cache.mark_success(original_url, final_url)
 
     def _update_articles(

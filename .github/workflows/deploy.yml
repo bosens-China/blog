@@ -52,14 +52,43 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Detect Change Scope
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            echo "run_checks=false" >> "$GITHUB_OUTPUT"
+            echo "run_generate=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              # checkout 检出分支最新 HEAD，须以 HEAD（而非 github.sha）对比变更范围，避免并发排队时跳过后续代码提交的检查
+              CHANGED_FILES="$(git diff --name-only "$BEFORE" HEAD)"
+              if [ "$CHANGED_FILES" = ".github/weekly-update.txt" ]; then
+                echo "Detected weekly-only trigger; skipping static checks and article data generation."
+                echo "run_checks=false" >> "$GITHUB_OUTPUT"
+                echo "run_generate=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+
+          echo "run_checks=true" >> "$GITHUB_OUTPUT"
+          echo "run_generate=true" >> "$GITHUB_OUTPUT"
+
       - name: Check Python Types
+        if: steps.scope.outputs.run_checks == 'true'
         run: pnpm check
 
       - name: Check Python Lint
+        if: steps.scope.outputs.run_checks == 'true'
         run: pnpm lint
 
-      # 所有触发方式都会重新生成前端依赖的 JSON 数据，结果随后提交回仓库，便于本地调试与复现。
+      # 代码变更、Issue 变更或手动触发时重新生成文章 JSON 数据；纯周刊触发直接跳过。
       - name: Generate Data & Process Images
+        if: steps.scope.outputs.run_generate == 'true'
         run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,6 +111,7 @@ jobs:
           DOGECLOUD_IMAGE_DOMAIN: ${{ vars.DOGECLOUD_IMAGE_DOMAIN }}
 
       - name: Check Astro Frontend
+        if: steps.scope.outputs.run_checks == 'true'
         run: pnpm --filter blog check
         env:
           DOGECLOUD_STATIC_DOMAIN: ${{ vars.DOGECLOUD_STATIC_DOMAIN }}
@@ -117,8 +147,6 @@ jobs:
       - name: Deploy to Static Storage
         run: pnpm run deploy:static
         env:
-          DOGECLOUD_STATIC_PROXY_POOL: 'true'
-          DOGECLOUD_STATIC_PROXY_SOURCE: ${{ vars.DOGECLOUD_STATIC_PROXY_SOURCE }}
           DOGECLOUD_ACCESS_KEY: ${{ secrets.DOGECLOUD_ACCESS_KEY }}
           DOGECLOUD_SECRET_KEY: ${{ secrets.DOGECLOUD_SECRET_KEY }}
           DOGECLOUD_STATIC_BUCKET: ${{ vars.DOGECLOUD_STATIC_BUCKET }}

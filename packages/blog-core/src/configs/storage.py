@@ -26,6 +26,8 @@ class StorageConfig(BaseSettings):
     IMAGE_UPLOAD_READ_TIMEOUT_SECONDS: float = Field(default=75.0, description="图床上传单次读取超时秒数。")
     # 单个对象的总尝试次数，包含首次上传，避免第三方存储持续重试。
     IMAGE_UPLOAD_MAX_ATTEMPTS: int = Field(default=2, description="图床上传单个请求最多总尝试次数。")
+    # 单张图片或媒体累计失败达到此次数后熔断跳过，避免死链在每次 CI 中重复重试。
+    IMAGE_MAX_FAILURE_RETRIES: int = Field(default=3, ge=1, description="图片或媒体失败熔断阈值。")
 
     # 小图压缩收益有限，低于此大小时保持原文件直接上传。
     IMAGE_COMPRESSION_MIN_BYTES: int = Field(default=5 * 1024 * 1024, description="触发图片压缩的文件大小阈值。")

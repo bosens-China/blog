@@ -30,6 +30,7 @@ logger = logging.getLogger("weekly_sync")
 
 DEFAULT_FEED_URL = "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml"
 DEFAULT_REPORT_FETCH_TIMEOUT_SECONDS = 6.0
+DEFAULT_WEEKLY_FETCH_CONCURRENCY = 6
 
 
 def _get_report_fetch_timeout() -> float:
@@ -62,6 +63,14 @@ class WeeklySyncer:
         self.report_fetch_timeout = _get_report_fetch_timeout()
 
     async def sync(self) -> None:
+        existing_payload = self._load_existing_payload()
+        existing_by_raw_url: dict[str, dict[str, Any]] = {}
+        force_refresh = os.getenv("WEEKLY_FORCE_REFRESH", "").lower() == "true"
+        if not force_refresh and existing_payload and isinstance(existing_payload.get("items"), list):
+            for entry in existing_payload["items"]:
+                if isinstance(entry, dict) and isinstance(entry.get("raw_url"), str):
+                    existing_by_raw_url[entry["raw_url"]] = entry
+
         async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
             feed_xml = await self._fetch_text(client, self.feed_url)
             channel = ElementTree.fromstring(feed_xml).find("channel")
@@ -69,14 +78,14 @@ class WeeklySyncer:
                 raise ValueError("RSS 缺少 channel 节点")
 
             last_build_date = parse_rss_datetime(text(channel, "lastBuildDate"))
-            items = await self._build_items(client, channel.findall("item"))
+            items = await self._build_items(client, channel.findall("item"), existing_by_raw_url)
 
         content: dict[str, Any] = {
             "feed_url": self.feed_url,
             "last_build_date": format_iso(last_build_date),
             "items": items,
         }
-        content_changed = self._write_payload_if_changed(content)
+        content_changed = self._write_payload_if_changed(content, existing_payload)
 
         if service_status.is_storage_enabled():
             image_cache.save()
@@ -86,8 +95,11 @@ class WeeklySyncer:
         else:
             logger.info(f"周刊内容无变化，保留原同步时间，共 {len(items)} 期")
 
-    def _write_payload_if_changed(self, content: dict[str, Any]) -> bool:
-        existing_payload = self._load_existing_payload()
+    def _write_payload_if_changed(
+        self, content: dict[str, Any], existing_payload: dict[str, Any] | None = None
+    ) -> bool:
+        if existing_payload is None:
+            existing_payload = self._load_existing_payload()
         if existing_payload is not None and isinstance(existing_payload.get("generated_at"), str):
             content_unchanged = all(existing_payload.get(key) == value for key, value in content.items())
             if content_unchanged:
@@ -131,56 +143,92 @@ class WeeklySyncer:
             raise ValueError("report.json 根节点必须是对象")
         return data
 
+    def _can_reuse_existing_item(
+        self,
+        existing: dict[str, Any] | None,
+        source_title: str,
+        source_url: str,
+        description: str,
+        pub_date: datetime | None,
+    ) -> bool:
+        """历史期次的 RSS 元信息未变更时直接复用本地已同步数据，避免全量重复拉取。"""
+        if not existing or not isinstance(existing.get("body"), str) or not existing["body"]:
+            return False
+        if existing.get("source_title") != source_title or existing.get("source_url") != source_url:
+            return False
+        if description and existing.get("description") != description:
+            return False
+
+        pub_date_iso = format_iso(pub_date)
+        return (
+            existing.get("rss_pub_date") == pub_date_iso
+            if "rss_pub_date" in existing
+            else existing.get("pub_date") == pub_date_iso
+        )
+
     async def _build_items(
         self,
         client: httpx.AsyncClient,
         rss_items: list[ElementTree.Element],
+        existing_by_raw_url: dict[str, dict[str, Any]],
     ) -> list[dict[str, Any]]:
-        items: list[dict[str, Any]] = []
-        for item in rss_items:
-            built = await self._build_item(client, item)
-            if built:
-                items.append(built)
+        semaphore = asyncio.Semaphore(DEFAULT_WEEKLY_FETCH_CONCURRENCY)
+        image_lock = asyncio.Lock()
+        reused_count = 0
 
+        async def process_rss_item(item: ElementTree.Element) -> dict[str, Any] | None:
+            nonlocal reused_count
+            source_title, source_url = text(item, "title"), text(item, "link")
+            description, pub_date = text(item, "description"), parse_rss_datetime(text(item, "pubDate"))
+            raw_url = github_blob_to_raw(source_url)
+            if not raw_url:
+                logger.warning(f"跳过缺少链接的周刊: {source_title}")
+                return None
+
+            existing = existing_by_raw_url.get(raw_url)
+            if self._can_reuse_existing_item(existing, source_title, source_url, description, pub_date):
+                reused_count += 1
+                return existing
+
+            report_url = github_readme_raw_to_report(raw_url)
+            async with semaphore:
+                report, markdown = await self._fetch_issue_source(client, raw_url, report_url)
+
+            # 文本抓取并发执行，共享图床处理器与缓存串行访问，避免跨期重复图竞态与重复申请临时密钥
+            async with image_lock:
+                if report is not None:
+                    return await self._build_report_item(
+                        report=report,
+                        source_title=source_title,
+                        source_url=source_url,
+                        raw_url=raw_url,
+                        report_url=report_url,
+                        description=description,
+                        pub_date=pub_date,
+                    )
+                return await self._build_markdown_item(
+                    markdown=markdown,
+                    source_title=source_title,
+                    source_url=source_url,
+                    raw_url=raw_url,
+                    description=description,
+                    pub_date=pub_date,
+                )
+
+        built_items = await asyncio.gather(*(process_rss_item(item) for item in rss_items))
+        items = [item for item in built_items if item is not None]
+        logger.info(f"周刊同步处理完成：复用 {reused_count} 期，新抓取 {len(items) - reused_count} 期")
         return sorted(items, key=lambda item: item["pub_date"] or "", reverse=True)
 
-    async def _build_item(self, client: httpx.AsyncClient, item: ElementTree.Element) -> dict[str, Any] | None:
-        source_title = text(item, "title")
-        source_url = text(item, "link")
-        description = text(item, "description")
-        pub_date = parse_rss_datetime(text(item, "pubDate"))
-        raw_url = github_blob_to_raw(source_url)
-        report_url = github_readme_raw_to_report(raw_url)
-
-        if not raw_url:
-            logger.warning(f"跳过缺少链接的周刊: {source_title}")
-            return None
-
+    async def _fetch_issue_source(
+        self, client: httpx.AsyncClient, raw_url: str, report_url: str
+    ) -> tuple[dict[str, Any] | None, str]:
         try:
-            report = await asyncio.wait_for(
-                self._fetch_json(client, report_url),
-                timeout=self.report_fetch_timeout,
-            )
-            return await self._build_report_item(
-                report=report,
-                source_title=source_title,
-                source_url=source_url,
-                raw_url=raw_url,
-                report_url=report_url,
-                description=description,
-                pub_date=pub_date,
-            )
+            report = await asyncio.wait_for(self._fetch_json(client, report_url), timeout=self.report_fetch_timeout)
+            return report, ""
         except Exception as e:
             logger.warning(f"读取 report.json 失败，将降级使用 README: {report_url}, error={e}")
-
-        return await self._build_markdown_item(
-            client=client,
-            source_title=source_title,
-            source_url=source_url,
-            raw_url=raw_url,
-            description=description,
-            pub_date=pub_date,
-        )
+            return None, await self._fetch_text(client, raw_url)
 
     async def _build_report_item(
         self,
@@ -277,16 +325,17 @@ class WeeklySyncer:
     async def _build_markdown_item(
         self,
         *,
-        client: httpx.AsyncClient,
+        markdown: str,
         source_title: str,
         source_url: str,
         raw_url: str,
         description: str,
         pub_date: datetime | None,
     ) -> dict[str, Any]:
-        markdown = await self._fetch_text(client, raw_url)
         markdown = rewrite_relative_images(markdown, raw_url)
-        markdown, images = await global_image_processor.process_markdown_images(markdown, use_error_placeholder=False)
+        markdown, images = await global_image_processor.process_markdown_images(
+            markdown, use_error_placeholder=False, retry_failed_images=False
+        )
         word_count, reading_time = markdown_utils.get_stats(markdown)
 
         date_slug = self._get_date_slug(pub_date, raw_url)
