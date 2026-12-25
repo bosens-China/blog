@@ -8,6 +8,7 @@ export function renderDemo(
   source: string,
   codeHtml: string,
   codeActions: string,
+  seed = '',
 ): string | undefined {
   const demo = parseDemoInfo(info);
   if (!demo) return;
@@ -18,5 +19,7 @@ export function renderDemo(
     `<iframe data-src="${getDemoUrl(source)}" title="${title}" sandbox="allow-scripts" height="${demo.height}" class="block w-full m-0 border-0" data-demo-frame></iframe>`,
     codeHtml,
     codeActions,
+    '',
+    seed,
   );
 }

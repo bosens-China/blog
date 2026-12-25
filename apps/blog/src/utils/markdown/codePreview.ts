@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import type MarkdownIt from 'markdown-it';
 import codeIcon from '@/icons/code.svg?raw';
 import playIcon from '@/icons/play.svg?raw';
@@ -10,8 +10,14 @@ export function renderCodePreview(
   codeHtml: string,
   codeActions: string,
   previewActions = '',
+  seed = '',
 ): string {
-  const id = `preview-${randomUUID()}`;
+  // 使用基于内容与位置的确定性哈希，避免每次构建生成随机 ID 破坏静态增量部署
+  const hash = createHash('sha256')
+    .update(`${seed}\0${title}\0${previewHtml}\0${codeHtml}`)
+    .digest('hex')
+    .slice(0, 12);
+  const id = `preview-${hash}`;
   return `
     <section class="code-container not-prose" data-demo>
       <div class="code-header" data-pagefind-ignore>

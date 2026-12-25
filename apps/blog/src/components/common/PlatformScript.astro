@@ -1,20 +1,40 @@
+---
+interface Props {
+  /** Windows 平台按需加载的思源黑体外链样式，避免把近 100 KB @font-face 内联进全部 HTML */
+  fontCssUrl: string;
+}
+
+const { fontCssUrl } = Astro.props;
+---
+
 <!--
-  在首帧绘制前给 <html> 标记 Windows 平台，vars.css 据此切换为带自托管中文字体的字体栈
-  其它平台的字体栈不引用该字体，浏览器也就不会下载
+  在首帧绘制前给 <html> 标记 Windows 平台，并仅在 Windows 下按需挂载外链字体样式表
+  其它平台既不下载字体文件，也不下载字体 CSS；外链样式由 _astro/ 长缓存复用
 -->
-<script is:inline>
+<script is:inline define:vars={{ fontCssUrl }}>
   const platformClass = 'os-windows';
   const isWindows =
     navigator.userAgentData?.platform === 'Windows' ||
     /Windows/i.test(navigator.userAgent);
 
-  document.documentElement.classList.toggle(platformClass, isWindows);
+  const ensureWindowsFont = (doc) => {
+    doc.documentElement.classList.toggle(platformClass, isWindows);
+    if (!isWindows || !fontCssUrl) return;
+    if (doc.head.querySelector('link[data-windows-font]')) return;
+    const link = doc.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = fontCssUrl;
+    link.setAttribute('data-windows-font', '');
+    doc.head.appendChild(link);
+  };
 
-  // ClientRouter 切换页面时会用新文档的 <html> 属性覆盖当前页面，需在替换前补上
-  document.addEventListener('astro:before-swap', (event) => {
-    event.newDocument.documentElement.classList.toggle(
-      platformClass,
-      isWindows,
-    );
-  });
+  ensureWindowsFont(document);
+
+  // ClientRouter 切换页面时会用新文档覆盖 <html> 和 <head>，需在替换前补齐标记与字体样式
+  if (!window.__platformScriptBound) {
+    window.__platformScriptBound = true;
+    document.addEventListener('astro:before-swap', (event) => {
+      ensureWindowsFont(event.newDocument);
+    });
+  }
 </script>

@@ -5,7 +5,7 @@ import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
 import ThemeScript from '@/components/common/ThemeScript.astro';
 import PlatformScript from '@/components/common/PlatformScript.astro';
-import { Font } from 'astro:assets';
+import notoSansScCssUrl from '@fontsource-variable/noto-sans-sc/index.css?url';
 import { PUBLIC_LITEPULSE_KEY, PUBLIC_LITEPULSE_URL } from 'astro:env/client';
 import { ClientRouter } from 'astro:transitions';
 
@@ -50,9 +50,7 @@ const litePulseScriptUrl =
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <ThemeScript />
-    <PlatformScript />
-    <!-- 不预加载：中文字体按 unicode-range 分片，仅 Windows 字体栈用到时才下载 -->
-    <Font cssVariable="--font-noto-sans-sc" />
+    <PlatformScript fontCssUrl={notoSansScCssUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     {imgDomain && <link rel="preconnect" href={imgDomain} crossorigin />}
