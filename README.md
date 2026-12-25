@@ -1,7 +1,5 @@
 ![Xiaowo's Blog](./.github/assets/hero-banner.jpg)
 
-# Xiaowo's Blog
-
 面向技术探索与生活随笔的极简个人博客，基于 GitHub Issues 写作并自动构建部署。
 
 ## 核心特性
