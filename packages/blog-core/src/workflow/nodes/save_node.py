@@ -1,5 +1,4 @@
 import logging
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -71,20 +70,7 @@ async def save_data_node(state: OverallState) -> dict[str, Any]:
         timestamp=str(SiteData().generated_at),
     )
 
-    # 4. 保存 About 内容 (about.json)，内容不变时保留原更新时间
-    about_content = state.get("about_content")
-    about_data: dict[str, Any] = {
-        "content": about_content if about_content else "",
-        "visible": bool(about_content),
-    }
-    write_json_if_changed(
-        output_dir / "about.json",
-        about_data,
-        timestamp_key="updated_at",
-        timestamp=str(datetime.now()),
-    )
-
-    # 5. 触发缓存最终保存。缓存默认尽量保留，避免关闭 Issue 后重复消耗 LLM 和图片处理成本。
+    # 4. 触发缓存最终保存。缓存默认尽量保留，避免关闭 Issue 后重复消耗 LLM 和图片处理成本。
     from services.cache import image_cache, llm_cache
 
     if service_status.is_storage_enabled():

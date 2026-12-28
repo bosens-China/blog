@@ -105,8 +105,8 @@ class GitHubService:
 
         logger.info(f"GitHub Fetch File: Repo={repo}, Path={path}, URL={url}")
 
-        async with httpx.AsyncClient() as client:
-            try:
+        try:
+            async with httpx.AsyncClient() as client:
                 response = await client.get(url, headers=headers)
                 if response.status_code == 404:
                     logger.warning(f"文件未找到: {repo}/{path}")
@@ -114,10 +114,9 @@ class GitHubService:
 
                 response.raise_for_status()
                 return response.text
-
-            except httpx.HTTPStatusError as e:
-                logger.error(f"GitHub API 错误 (fetch_file): {e.response.status_code} - {e.response.text}")
-                return None
-            except Exception as e:
-                logger.error(f"获取文件失败: {str(e)}")
-                return None
+        except httpx.HTTPStatusError as e:
+            logger.error(f"GitHub API 错误 (fetch_file): {e.response.status_code} - {e.response.text}")
+            return None
+        except Exception as e:
+            logger.error(f"获取文件失败: {str(e)}")
+            return None
