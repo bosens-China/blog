@@ -1,8 +1,270 @@
 {
-  "generated_at": "2026-12-21T00:14:42.207794+00:00",
+  "generated_at": "2026-12-28T00:18:21.092617+00:00",
   "feed_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/feed.xml",
-  "last_build_date": "2026-12-21T00:12:30+00:00",
+  "last_build_date": "2026-12-28T00:16:53+00:00",
   "items": [
+    {
+      "id": "2026-12-28",
+      "slug": "2026-12-28",
+      "title": "GitHub 一周热点 · 第 28 期",
+      "source_title": "第 28 期 · 2026-12-28",
+      "description": "本期收录 13 个项目",
+      "pub_date": "2026-12-28",
+      "rss_pub_date": "2026-12-28T00:16:53+00:00",
+      "source_url": "https://github.com/bosens-China/Weekly-trend/blob/master/reports/2026_12_28/README.md",
+      "raw_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_28/README.md",
+      "report_url": "https://raw.githubusercontent.com/bosens-China/Weekly-trend/master/reports/2026_12_28/report.json",
+      "source": "GitHub Trending 官方周榜，采集于北京时间 2026-12-28 08:14–08:15；https://github.com/trending?since=weekly",
+      "issue": 28,
+      "date": "2026-12-28",
+      "report_generated_at": "2026-12-28T00:16:53.742Z",
+      "project_count": 13,
+      "category_count": 4,
+      "categories": [
+        {
+          "name": "Agent 开发与交互设计",
+          "items": [
+            {
+              "repo": "kalil0321/reverse-api-engineer",
+              "url": "https://github.com/kalil0321/reverse-api-engineer",
+              "description": "Reverse engineer websites into typed API clients.",
+              "language": "Python",
+              "total_stars": "13,895",
+              "period_stars": "7,331 stars this week",
+              "homepage": "https://reverseapi.dev",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Reverse API Engineer 是辅助理解 Web 应用接口、生成类型化客户端的开发工具，支持与常见编程 Agent 配合。它以网页上的实际操作和网络请求为线索，降低理解既有系统接口和编写客户端的重复劳动。\n\n例如团队正在维护自己的旧管理后台、但接口文档已过期，可以在授权测试环境中对照当前交互整理客户端，再由开发者审查请求类型与权限约定。只应在拥有明确授权的网站上使用，生成的代码不能替代接口契约或安全审查。",
+              "tags": [
+                "接口工程"
+              ]
+            },
+            {
+              "repo": "sickn33/agentic-awesome-skills",
+              "url": "https://github.com/sickn33/agentic-awesome-skills",
+              "description": "4,009+ reusable AI agent skills.",
+              "language": "Python",
+              "total_stars": "55,445",
+              "period_stars": "2,930 stars this week",
+              "homepage": "https://aaskills.tech/core/",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Agentic Awesome Skills 汇集四千多份可供编程 Agent 按需使用的技能说明，覆盖代码评审、迁移计划等常见开发任务。AAS Core 还提供技能查找和安装规划，帮助使用者从目录中选出与当前任务相关的工作流程，而非把所有说明塞进同一个对话。\n\n例如某个项目只需要改善网页无障碍体验，可以先找相应技能并审查其说明，确认是否适用后再单独安装和使用；第三方技能属于可影响 Agent 行为的内容，采用前应检查来源和权限。",
+              "tags": [
+                "技能目录"
+              ]
+            },
+            {
+              "repo": "Jakubantalik/transitions.dev",
+              "url": "https://github.com/Jakubantalik/transitions.dev",
+              "description": "UI motion agent and a transition library.",
+              "language": "HTML",
+              "total_stars": "8,369",
+              "period_stars": "1,326 stars this week",
+              "homepage": "https://transitions.dev",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "Transitions.dev 将常见 UI 过渡效果整理成 CSS 和 React 可复用代码，并提供用于检查现有项目动效的 Motion Agent、技能说明及可交互的演示库。动效的持续时间、缓动和位移采用共同的设计变量，同时考虑系统减少动态效果的偏好。\n\n例如一个网站的弹窗、菜单与错误提示各自使用不同动画，开发团队可以参照同一套动效规范整理它们，让交互语言保持一致，同时让对动效敏感的用户选择更少的动画。库中部分效果需要付费。",
+              "tags": [
+                "UI 动效"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "视觉与创意工具",
+          "items": [
+            {
+              "repo": "google/GNM",
+              "url": "https://github.com/google/GNM",
+              "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+              "language": "Python",
+              "total_stars": "10,583",
+              "period_stars": "6,797 stars this week",
+              "homepage": "https://google.github.io/GNM/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/teaser_a48be7c3.png",
+              "source_image": "https://raw.githubusercontent.com/google/GNM/HEAD/gnm/prediction/assets/teaser.png",
+              "summary": "Google GNM 提供可以调节头部和身体形状、姿态与表情的三维人体几何模型，以及从单目图像或视频拟合头部的工具。与直接生成一张人物图片不同，参数化模型输出的是可以被图形软件进一步使用的三维结构。当前头部模型已发布，全身模型仍标为预览。\n\n例如游戏团队想快速探索不同脸型与微笑表情，可以先用参数生成可控的三维模型，检查各角度的形状，再导入后续建模流程；这比逐张绘制二维参考图更便于反复调整。",
+              "tags": [
+                "三维人体模型"
+              ]
+            },
+            {
+              "repo": "Leonxlnx/cinetic",
+              "url": "https://github.com/Leonxlnx/cinetic",
+              "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+              "language": "TypeScript",
+              "total_stars": "14,366",
+              "period_stars": "8,024 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/cinetic-v31-launch_16a2f9b4.gif",
+              "source_image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3.1-launch.gif",
+              "summary": "Cinetic Studio 是面向编程 Agent 的动效设计 Skill，覆盖从创意简报、分镜、排版、动画时序到导出检查的一整套影片制作流程。它的交付不只是成片，还有能够继续修改的代码，3.1 版还提供文字与语音节奏编辑等设计能力。\n\n例如准备一个产品功能发布预告时，可以让 Agent 按三段文案把产品界面做成动效镜头，随后只改第二段动画的停留时间和转场，而不必从头重新制作整个影片。",
+              "tags": [
+                "动效影片"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AI 基础设施与工程质量",
+          "items": [
+            {
+              "repo": "deepseek-ai/3FS",
+              "url": "https://github.com/deepseek-ai/3FS",
+              "description": "High-performance distributed file system for AI training and inference.",
+              "language": "C++",
+              "total_stars": "12,962",
+              "period_stars": "2,004 stars this week",
+              "homepage": "",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/3fs_architecture_7675219d.png",
+              "source_image": "https://raw.githubusercontent.com/deepseek-ai/3FS/HEAD/docs/images/3fs_architecture.png",
+              "summary": "DeepSeek 的 Fire-Flyer File System（3FS）面向多个计算节点共享大量训练数据的场景，利用 SSD 与 RDMA 高速网络把多台存储节点的容量和吞吐聚合起来，同时提供常见文件接口。它可以承载数据集、模型训练检查点以及推理缓存等负载。\n\n例如一个训练集群的多台 GPU 服务器同时读取样本、保存中间模型时，3FS 让开发者不必为每台计算机手工复制数据，并为并行读写提供统一的存储层；是否获得性能收益仍取决于网络、硬件和数据访问模式。",
+              "tags": [
+                "分布式存储"
+              ]
+            },
+            {
+              "repo": "HKUDS/Vibe-Trading",
+              "url": "https://github.com/HKUDS/Vibe-Trading",
+              "description": "Your Personal Trading Agent.",
+              "language": "Python",
+              "total_stars": "44,293",
+              "period_stars": "3,217 stars this week",
+              "homepage": "https://vibetrading.wiki/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/feature-market-research-card_d4a99014.svg",
+              "source_image": "https://raw.githubusercontent.com/HKUDS/Vibe-Trading/HEAD/assets/feature-market-research-card.svg",
+              "summary": "Vibe-Trading 将市场研究、策略历史回测、模拟组合和研究记录组织在同一套 Agent 工作流中。它把自然语言研究问题变成分析报告和可复查的运行记录，适合研究不同假设怎样影响历史表现。\n\n例如研究人员想了解某个假设在不同历史区间是否稳健，可以只在模拟环境中查看数据来源、历史收益与最大回撤的对照，再修改条件重跑。回测不是未来收益保证，项目也不应被视为具体的投资建议。",
+              "tags": [
+                "量化研究"
+              ]
+            },
+            {
+              "repo": "mlflow/mlflow",
+              "url": "https://github.com/mlflow/mlflow",
+              "description": "Open source AI engineering platform for agents, LLMs and ML models.",
+              "language": "Python",
+              "total_stars": "30,629",
+              "period_stars": "1,320 stars this week",
+              "homepage": "https://mlflow.org/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/readme-tracing_15f50d65.png",
+              "source_image": "https://raw.githubusercontent.com/mlflow/mlflow/master/assets/readme-tracing.png",
+              "summary": "MLflow 是覆盖模型训练实验记录与生成式 AI 应用工程的开源平台，可以记录 Agent 调用链、评估输出、管理提示词版本，并监控上线后的质量和资源消耗。与只看最终回答相比，调用追踪让开发者能定位每个阶段的输入、输出和耗时。\n\n例如客服问答突然变慢，可以对比正常请求和异常请求的追踪记录，看是文档检索慢、模型生成慢还是工具调用反复发生，再用固定测试数据验证改动是否真让回答更准确。",
+              "tags": [
+                "AI 可观测性"
+              ]
+            },
+            {
+              "repo": "NVIDIA/garak",
+              "url": "https://github.com/NVIDIA/garak",
+              "description": "LLM vulnerability scanner.",
+              "language": "Python",
+              "total_stars": "13,492",
+              "period_stars": "2,921 stars this week",
+              "homepage": "https://garak.ai/",
+              "topics": [],
+              "image": "",
+              "source_image": "",
+              "summary": "NVIDIA garak 是面向大语言模型和 AI 应用的自动化质量与安全评估工具。它使用一组预设测试用例观察模型输出，再由检测逻辑汇总可疑行为，帮助团队了解系统在不同条件下是否偏离预期。\n\n例如企业上线自己的内部问答系统之前，可以在隔离且已授权的测试环境中设置不含真实敏感信息的基准测试，对比更新前后的失败率，帮助研发决定哪些防护还需要补强。评估结果不等于系统安全已获得保证。",
+              "tags": [
+                "模型质量评估"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "个人效率与数据管理",
+          "items": [
+            {
+              "repo": "Thysrael/Horizon",
+              "url": "https://github.com/Thysrael/Horizon",
+              "description": "AI-powered news radar; bilingual daily briefings.",
+              "language": "Python",
+              "total_stars": "21,004",
+              "period_stars": "4,365 stars this week",
+              "homepage": "https://www.horizon1123.top/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/overview_en_45729b3a.png",
+              "source_image": "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/overview_en.png",
+              "summary": "Horizon 是可自行配置的 AI 新闻聚合与简报工具，采集多个信息源后进行筛选、排序和摘要，并可生成中英文日报。项目提供网页简报、终端输出和通知渠道的展示。它关注的是如何把分散的信息转化成有上下文、可继续阅读的内容。\n\n例如一个关注开源软件和产品更新的读者，可以把常看的订阅源加入配置，每天阅读一份简报，先扫过重点摘要，需要深入时再点回原文；AI 摘要仍应与原文核对。",
+              "tags": [
+                "资讯简报"
+              ]
+            },
+            {
+              "repo": "fastrepl/anarlog",
+              "url": "https://github.com/fastrepl/anarlog",
+              "description": "Local-first AI notepad for meetings.",
+              "language": "Rust",
+              "total_stars": "14,898",
+              "period_stars": "3,474 stars this week",
+              "homepage": "https://anarlog.so",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/anarlog-20-demo_abe6fd26.gif",
+              "source_image": "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif",
+              "summary": "Anarlog 是开源会议记录应用，直接从设备音频获得会议内容，不需要派出机器人加入会议。它支持本地保存 SQLite 笔记，也能依据平台能力使用本机语音识别或配置外部模型；Windows 和 Linux 构建目前标为测试版。\n\n例如团队在征得所有参会者同意后召开需求评审，可以将会议语音转换成文字，再结合笔记整理待确认事项、决定与负责人。原始转写和 AI 总结要保留检查机会，使用外部模型时也要确认数据传输范围。",
+              "tags": [
+                "会议笔记"
+              ]
+            },
+            {
+              "repo": "immich-app/immich",
+              "url": "https://github.com/immich-app/immich",
+              "description": "Self-hosted photo and video management.",
+              "language": "TypeScript",
+              "total_stars": "124,481",
+              "period_stars": "1,863 stars this week",
+              "homepage": "https://immich.app/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/immich-screenshots_6031e037.png",
+              "source_image": "https://raw.githubusercontent.com/immich-app/immich/HEAD/design/immich-screenshots.png",
+              "summary": "Immich 是可以部署到自己的服务器或 NAS 的照片视频管理工具，提供手机备份、相册和共享、按时间与地点浏览、去重以及照片搜索等功能。它把不同设备拍摄的媒体集中到由使用者自行管理的图库。\n\n例如一个家庭的手机照片散落在几台设备上，可以建立各自账户，自动备份并创建共享旅行相册；以后在电脑上筛选同一趟旅程的照片，而不是反复整理聊天记录。媒体图库仍需独立备份，不能让自托管成为唯一副本。",
+              "tags": [
+                "家庭照片管理"
+              ]
+            },
+            {
+              "repo": "Ray-lea/Argus",
+              "url": "https://github.com/Ray-lea/Argus",
+              "description": "Modern task manager for Windows.",
+              "language": "Rust",
+              "total_stars": "39,925",
+              "period_stars": "11,111 stars this week",
+              "homepage": "https://argustask.com/",
+              "topics": [],
+              "image": "https://cdn.xiaowo.live/screenshot-light_37809aef.png",
+              "source_image": "https://raw.githubusercontent.com/Ray-lea/Argus/HEAD/docs/images/screenshot-light.png",
+              "summary": "Argus 是使用 Rust 与 GPUI Kit 开发的 Windows 任务管理器替代应用。除了常见的进程和 CPU、内存、磁盘、网络、GPU 监控，它还提供资源占用历史、连接与文件占用查看等排查辅助能力。\n\n例如电脑在锁屏期间出现持续高负载，等用户回到桌面时占用已经降下来，仍可以回看最近的资源曲线与繁忙进程，缩小问题范围，随后再判断是正常的后台构建还是某个应用异常占用资源。",
+              "tags": [
+                "系统监控"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "https://cdn.xiaowo.live/teaser_a48be7c3.png",
+        "https://cdn.xiaowo.live/cinetic-v31-launch_16a2f9b4.gif",
+        "https://cdn.xiaowo.live/3fs_architecture_7675219d.png",
+        "https://cdn.xiaowo.live/feature-market-research-card_d4a99014.svg",
+        "https://cdn.xiaowo.live/readme-tracing_15f50d65.png",
+        "https://cdn.xiaowo.live/overview_en_45729b3a.png",
+        "https://cdn.xiaowo.live/anarlog-20-demo_abe6fd26.gif",
+        "https://cdn.xiaowo.live/immich-screenshots_6031e037.png",
+        "https://cdn.xiaowo.live/screenshot-light_37809aef.png"
+      ],
+      "body": "# GitHub 一周热点 · 第 28 期\n\n## Agent 开发与交互设计\n\n### [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)\n\n- ⭐ 总 star 13,895\n- 🔥 本周 star 7,331 stars this week\n- 💻 Python\n- 🔗 官网： https://reverseapi.dev\n\nReverse API Engineer 是辅助理解 Web 应用接口、生成类型化客户端的开发工具，支持与常见编程 Agent 配合。它以网页上的实际操作和网络请求为线索，降低理解既有系统接口和编写客户端的重复劳动。\n\n例如团队正在维护自己的旧管理后台、但接口文档已过期，可以在授权测试环境中对照当前交互整理客户端，再由开发者审查请求类型与权限约定。只应在拥有明确授权的网站上使用，生成的代码不能替代接口契约或安全审查。\n\n`#接口工程`\n\n### [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)\n\n- ⭐ 总 star 55,445\n- 🔥 本周 star 2,930 stars this week\n- 💻 Python\n- 🔗 官网： https://aaskills.tech/core/\n\nAgentic Awesome Skills 汇集四千多份可供编程 Agent 按需使用的技能说明，覆盖代码评审、迁移计划等常见开发任务。AAS Core 还提供技能查找和安装规划，帮助使用者从目录中选出与当前任务相关的工作流程，而非把所有说明塞进同一个对话。\n\n例如某个项目只需要改善网页无障碍体验，可以先找相应技能并审查其说明，确认是否适用后再单独安装和使用；第三方技能属于可影响 Agent 行为的内容，采用前应检查来源和权限。\n\n`#技能目录`\n\n### [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev)\n\n- ⭐ 总 star 8,369\n- 🔥 本周 star 1,326 stars this week\n- 💻 HTML\n- 🔗 官网： https://transitions.dev\n\nTransitions.dev 将常见 UI 过渡效果整理成 CSS 和 React 可复用代码，并提供用于检查现有项目动效的 Motion Agent、技能说明及可交互的演示库。动效的持续时间、缓动和位移采用共同的设计变量，同时考虑系统减少动态效果的偏好。\n\n例如一个网站的弹窗、菜单与错误提示各自使用不同动画，开发团队可以参照同一套动效规范整理它们，让交互语言保持一致，同时让对动效敏感的用户选择更少的动画。库中部分效果需要付费。\n\n`#UI 动效`\n\n## 视觉与创意工具\n\n### [google/GNM](https://github.com/google/GNM)\n\n- ⭐ 总 star 10,583\n- 🔥 本周 star 6,797 stars this week\n- 💻 Python\n- 🔗 官网： https://google.github.io/GNM/\n\n![](https://cdn.xiaowo.live/teaser_a48be7c3.png)\n\nGoogle GNM 提供可以调节头部和身体形状、姿态与表情的三维人体几何模型，以及从单目图像或视频拟合头部的工具。与直接生成一张人物图片不同，参数化模型输出的是可以被图形软件进一步使用的三维结构。当前头部模型已发布，全身模型仍标为预览。\n\n例如游戏团队想快速探索不同脸型与微笑表情，可以先用参数生成可控的三维模型，检查各角度的形状，再导入后续建模流程；这比逐张绘制二维参考图更便于反复调整。\n\n`#三维人体模型`\n\n### [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic)\n\n- ⭐ 总 star 14,366\n- 🔥 本周 star 8,024 stars this week\n- 💻 TypeScript\n\n![](https://cdn.xiaowo.live/cinetic-v31-launch_16a2f9b4.gif)\n\nCinetic Studio 是面向编程 Agent 的动效设计 Skill，覆盖从创意简报、分镜、排版、动画时序到导出检查的一整套影片制作流程。它的交付不只是成片，还有能够继续修改的代码，3.1 版还提供文字与语音节奏编辑等设计能力。\n\n例如准备一个产品功能发布预告时，可以让 Agent 按三段文案把产品界面做成动效镜头，随后只改第二段动画的停留时间和转场，而不必从头重新制作整个影片。\n\n`#动效影片`\n\n## AI 基础设施与工程质量\n\n### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)\n\n- ⭐ 总 star 12,962\n- 🔥 本周 star 2,004 stars this week\n- 💻 C++\n\n![](https://cdn.xiaowo.live/3fs_architecture_7675219d.png)\n\nDeepSeek 的 Fire-Flyer File System（3FS）面向多个计算节点共享大量训练数据的场景，利用 SSD 与 RDMA 高速网络把多台存储节点的容量和吞吐聚合起来，同时提供常见文件接口。它可以承载数据集、模型训练检查点以及推理缓存等负载。\n\n例如一个训练集群的多台 GPU 服务器同时读取样本、保存中间模型时，3FS 让开发者不必为每台计算机手工复制数据，并为并行读写提供统一的存储层；是否获得性能收益仍取决于网络、硬件和数据访问模式。\n\n`#分布式存储`\n\n### [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)\n\n- ⭐ 总 star 44,293\n- 🔥 本周 star 3,217 stars this week\n- 💻 Python\n- 🔗 官网： https://vibetrading.wiki/\n\n![](https://cdn.xiaowo.live/feature-market-research-card_d4a99014.svg)\n\nVibe-Trading 将市场研究、策略历史回测、模拟组合和研究记录组织在同一套 Agent 工作流中。它把自然语言研究问题变成分析报告和可复查的运行记录，适合研究不同假设怎样影响历史表现。\n\n例如研究人员想了解某个假设在不同历史区间是否稳健，可以只在模拟环境中查看数据来源、历史收益与最大回撤的对照，再修改条件重跑。回测不是未来收益保证，项目也不应被视为具体的投资建议。\n\n`#量化研究`\n\n### [mlflow/mlflow](https://github.com/mlflow/mlflow)\n\n- ⭐ 总 star 30,629\n- 🔥 本周 star 1,320 stars this week\n- 💻 Python\n- 🔗 官网： https://mlflow.org/\n\n![](https://cdn.xiaowo.live/readme-tracing_15f50d65.png)\n\nMLflow 是覆盖模型训练实验记录与生成式 AI 应用工程的开源平台，可以记录 Agent 调用链、评估输出、管理提示词版本，并监控上线后的质量和资源消耗。与只看最终回答相比，调用追踪让开发者能定位每个阶段的输入、输出和耗时。\n\n例如客服问答突然变慢，可以对比正常请求和异常请求的追踪记录，看是文档检索慢、模型生成慢还是工具调用反复发生，再用固定测试数据验证改动是否真让回答更准确。\n\n`#AI 可观测性`\n\n### [NVIDIA/garak](https://github.com/NVIDIA/garak)\n\n- ⭐ 总 star 13,492\n- 🔥 本周 star 2,921 stars this week\n- 💻 Python\n- 🔗 官网： https://garak.ai/\n\nNVIDIA garak 是面向大语言模型和 AI 应用的自动化质量与安全评估工具。它使用一组预设测试用例观察模型输出，再由检测逻辑汇总可疑行为，帮助团队了解系统在不同条件下是否偏离预期。\n\n例如企业上线自己的内部问答系统之前，可以在隔离且已授权的测试环境中设置不含真实敏感信息的基准测试，对比更新前后的失败率，帮助研发决定哪些防护还需要补强。评估结果不等于系统安全已获得保证。\n\n`#模型质量评估`\n\n## 个人效率与数据管理\n\n### [Thysrael/Horizon](https://github.com/Thysrael/Horizon)\n\n- ⭐ 总 star 21,004\n- 🔥 本周 star 4,365 stars this week\n- 💻 Python\n- 🔗 官网： https://www.horizon1123.top/\n\n![](https://cdn.xiaowo.live/overview_en_45729b3a.png)\n\nHorizon 是可自行配置的 AI 新闻聚合与简报工具，采集多个信息源后进行筛选、排序和摘要，并可生成中英文日报。项目提供网页简报、终端输出和通知渠道的展示。它关注的是如何把分散的信息转化成有上下文、可继续阅读的内容。\n\n例如一个关注开源软件和产品更新的读者，可以把常看的订阅源加入配置，每天阅读一份简报，先扫过重点摘要，需要深入时再点回原文；AI 摘要仍应与原文核对。\n\n`#资讯简报`\n\n### [fastrepl/anarlog](https://github.com/fastrepl/anarlog)\n\n- ⭐ 总 star 14,898\n- 🔥 本周 star 3,474 stars this week\n- 💻 Rust\n- 🔗 官网： https://anarlog.so\n\n![](https://cdn.xiaowo.live/anarlog-20-demo_abe6fd26.gif)\n\nAnarlog 是开源会议记录应用，直接从设备音频获得会议内容，不需要派出机器人加入会议。它支持本地保存 SQLite 笔记，也能依据平台能力使用本机语音识别或配置外部模型；Windows 和 Linux 构建目前标为测试版。\n\n例如团队在征得所有参会者同意后召开需求评审，可以将会议语音转换成文字，再结合笔记整理待确认事项、决定与负责人。原始转写和 AI 总结要保留检查机会，使用外部模型时也要确认数据传输范围。\n\n`#会议笔记`\n\n### [immich-app/immich](https://github.com/immich-app/immich)\n\n- ⭐ 总 star 124,481\n- 🔥 本周 star 1,863 stars this week\n- 💻 TypeScript\n- 🔗 官网： https://immich.app/\n\n![](https://cdn.xiaowo.live/immich-screenshots_6031e037.png)\n\nImmich 是可以部署到自己的服务器或 NAS 的照片视频管理工具，提供手机备份、相册和共享、按时间与地点浏览、去重以及照片搜索等功能。它把不同设备拍摄的媒体集中到由使用者自行管理的图库。\n\n例如一个家庭的手机照片散落在几台设备上，可以建立各自账户，自动备份并创建共享旅行相册；以后在电脑上筛选同一趟旅程的照片，而不是反复整理聊天记录。媒体图库仍需独立备份，不能让自托管成为唯一副本。\n\n`#家庭照片管理`\n\n### [Ray-lea/Argus](https://github.com/Ray-lea/Argus)\n\n- ⭐ 总 star 39,925\n- 🔥 本周 star 11,111 stars this week\n- 💻 Rust\n- 🔗 官网： https://argustask.com/\n\n![](https://cdn.xiaowo.live/screenshot-light_37809aef.png)\n\nArgus 是使用 Rust 与 GPUI Kit 开发的 Windows 任务管理器替代应用。除了常见的进程和 CPU、内存、磁盘、网络、GPU 监控，它还提供资源占用历史、连接与文件占用查看等排查辅助能力。\n\n例如电脑在锁屏期间出现持续高负载，等用户回到桌面时占用已经降下来，仍可以回看最近的资源曲线与繁忙进程，缩小问题范围，随后再判断是正常的后台构建还是某个应用异常占用资源。\n\n`#系统监控`\n",
+      "word_count": 2398,
+      "reading_time": 8
+    },
     {
       "id": "2026-12-21",
       "slug": "2026-12-21",
