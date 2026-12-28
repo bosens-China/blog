@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "python packages/blog-core/src/main.py",
+    "build": "pnpm sync:about && pnpm build:articles",
+    "build:articles": "python packages/blog-core/src/main.py",
+    "sync:about": "python packages/blog-core/src/scripts/sync_about.py",
     "deploy:static": "python packages/blog-core/src/scripts/deploy_static.py",
     "sync:weekly": "python packages/blog-core/src/scripts/sync_weekly.py",
     "check": "pyright",

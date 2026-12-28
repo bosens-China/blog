@@ -89,7 +89,7 @@ jobs:
       # 代码变更、Issue 变更或手动触发时重新生成文章 JSON 数据；纯周刊触发直接跳过。
       - name: Generate Data & Process Images
         if: steps.scope.outputs.run_generate == 'true'
-        run: pnpm build
+        run: pnpm build:articles
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BLOG_CORE_LLM_API_KEY: ${{ secrets.BLOG_CORE_LLM_API_KEY }}
@@ -109,6 +109,12 @@ jobs:
           DOGECLOUD_SECRET_KEY: ${{ secrets.DOGECLOUD_SECRET_KEY }}
           DOGECLOUD_IMAGE_BUCKET: ${{ vars.DOGECLOUD_IMAGE_BUCKET }}
           DOGECLOUD_IMAGE_DOMAIN: ${{ vars.DOGECLOUD_IMAGE_DOMAIN }}
+
+      # 每次部署都独立刷新个人简介，不触发文章和 LLM 处理。
+      - name: Sync About Profile
+        run: pnpm sync:about
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check Astro Frontend
         if: steps.scope.outputs.run_checks == 'true'
